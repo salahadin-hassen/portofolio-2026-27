@@ -265,8 +265,9 @@ main {
   gap: 22px;
 }
 
-/* Framed photo: monochrome at rest, colour on hover */
+/* Framed photo; crossfades to a second photo on hover/tap when one exists */
 .avatar {
+  position: relative;
   flex: 0 0 auto;
   width: 100px;
   height: 100px;
@@ -281,12 +282,32 @@ main {
   height: 100%;
   border-radius: 11px;
   object-fit: cover;
-  filter: grayscale(1) contrast(1.05);
-  transition: filter 0.4s ease;
 }
 
-.avatar:hover img {
-  filter: none;
+.avatar .avatar-alt {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: calc(100% - 8px);
+  height: calc(100% - 8px);
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.avatar.has-alt {
+  cursor: pointer;
+}
+
+.avatar.has-alt:hover .avatar-alt,
+.avatar.is-swapped .avatar-alt {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.avatar.has-alt:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 .identity-text {
@@ -1521,13 +1542,96 @@ main {
   isolation: isolate;
 }
 
-.blister-figure img {
+/* Hand-drawn figure: idles (breathes, blinks, waves), eyes follow the cursor,
+   arms go up with an open "wee" mouth while the card is held. */
+.me {
+  display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: 50% 20%;
   border-radius: 0.6em;
   pointer-events: none;
+}
+
+.me-body {
+  animation: me-bob 2.6s ease-in-out infinite;
+}
+
+.me-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: me-blink 4.8s infinite;
+}
+
+.me-pupils {
+  transform: translate(calc(var(--ex, 0) * 1.5px), calc(var(--ey, 0) * 0.9px));
+  transition: transform 0.15s ease-out;
+}
+
+.me-arm {
+  transform-box: view-box;
+  transition: transform 0.35s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.me-arm-l { transform-origin: 18.75px 99px; }
+.me-arm-r {
+  transform-origin: 81.25px 99px;
+  animation: me-wave 4.2s ease-in-out 1.6s infinite;
+}
+
+.me-brows {
+  transition: transform 0.2s ease;
+}
+
+.me-smile,
+.me-wee {
+  transition: opacity 0.12s ease;
+}
+
+.me-wee {
+  opacity: 0;
+}
+
+.pack.is-grabbed .me-arm-l { transform: rotate(150deg); }
+.pack.is-grabbed .me-arm-r { animation: none; transform: rotate(-150deg); }
+.pack.is-grabbed .me-brows { transform: translateY(-1.6px); }
+.pack.is-grabbed .me-smile { opacity: 0; }
+.pack.is-grabbed .me-wee { opacity: 1; }
+
+/* The card's figure waves hello when the intro photo is hovered */
+.pack.is-noticing .me-arm-r {
+  animation: me-hi 1.3s ease-in-out both;
+}
+
+.pack.is-noticing .me-brows {
+  transform: translateY(-1.2px);
+}
+
+@keyframes me-hi {
+  0%, 100% { transform: rotate(0deg); }
+  18% { transform: rotate(-152deg); }
+  34% { transform: rotate(-124deg); }
+  50% { transform: rotate(-152deg); }
+  66% { transform: rotate(-124deg); }
+  82% { transform: rotate(-150deg); }
+}
+
+@keyframes me-bob {
+  50% { transform: translateY(-1.3px); }
+}
+
+@keyframes me-blink {
+  0%, 92%, 97%, 100% { transform: scaleY(1); }
+  94.5% { transform: scaleY(0.1); }
+}
+
+@keyframes me-wave {
+  0%, 48%, 100% { transform: rotate(0deg); }
+  56% { transform: rotate(-152deg); }
+  62% { transform: rotate(-126deg); }
+  68% { transform: rotate(-152deg); }
+  74% { transform: rotate(-126deg); }
+  80% { transform: rotate(-152deg); }
+  90% { transform: rotate(0deg); }
 }
 
 .blister-tokens {
@@ -1869,6 +1973,9 @@ main {
 
   .pcard.is-entering,
   .gh-card .gh-cell,
+  .me-body,
+  .me-eyes,
+  .me-arm-r,
   .pack-hint,
   .say-name .wave {
     animation: none !important;

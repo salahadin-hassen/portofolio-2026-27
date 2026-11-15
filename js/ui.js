@@ -117,6 +117,36 @@
     });
   });
 
+  /* Intro photo swap ---------------------------------------------------- */
+  // Turns on only if the second photo actually loads.
+  var avatar = document.querySelector(".avatar");
+  var alt = avatar && avatar.querySelector(".avatar-alt");
+  if (alt && alt.dataset.src) {
+    var probe = new Image();
+    probe.onload = function () {
+      alt.src = alt.dataset.src;
+      alt.hidden = false;
+      avatar.classList.add("has-alt");
+      avatar.tabIndex = 0;
+      avatar.setAttribute("role", "button");
+      avatar.setAttribute("aria-pressed", "false");
+      avatar.setAttribute("aria-label", "Show another photo of Salahadin");
+      function toggle() {
+        var on = avatar.classList.toggle("is-swapped");
+        avatar.setAttribute("aria-pressed", on ? "true" : "false");
+      }
+      // Hover handles mouse; tap and keyboard toggle.
+      avatar.addEventListener("click", function (e) {
+        if (e.pointerType === "mouse") return;
+        toggle();
+      });
+      avatar.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
+      });
+    };
+    probe.src = alt.dataset.src;
+  }
+
   /* Project image parallax --------------------------------------------- */
   if (!reduce && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
     document.querySelectorAll(".pcard-media").forEach(function (m) {
