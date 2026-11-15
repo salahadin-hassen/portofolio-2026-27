@@ -12,6 +12,16 @@ python3 -m http.server 4173
 
 Then open http://127.0.0.1:4173. A local server is needed (not `file://`) because the GitHub graph loads `data/contributions.json`.
 
+## Deploy
+
+The site is served at https://sahelyon.com by the Cloudflare Worker `sahelyon-website` (static assets, custom domain attached in Cloudflare). To publish:
+
+```sh
+npx wrangler deploy
+```
+
+That runs `scripts/build.sh`, which copies only the public files into `dist/`, and uploads `dist/`. To undo a bad deploy: `npx wrangler rollback`.
+
 ## What's where
 
 | Path | Purpose |
