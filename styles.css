@@ -16,6 +16,61 @@
   --accent: #8dbba6;
   --wip: #c9ad74;
 
+  /* Theme tokens (dark is the default; light overrides below) */
+  color-scheme: dark;
+  --page: #080d0b;            /* behind the frame */
+  --frame-shadow: none;
+  --column-edge: none;
+  --banner-vignette: inset 0 0 28px 14px var(--bg);
+  --ph-bg: rgba(8, 13, 11, 0.72);
+  --grid-line: rgba(170, 210, 190, 0.05);
+  --header-stuck: rgba(8, 13, 11, 0.8);
+  --banner-bg: #0f2830;
+  --avatar-bg: #0d1210;
+  --control: #121715;
+  --control-border: rgba(255, 255, 255, 0.08);
+  --control-border-hover: rgba(255, 255, 255, 0.2);
+  --primary: #eef1ee;
+  --primary-text: #080d0b;
+  --primary-hover: #ffffff;
+  --dot: #4a544f;
+  --rule: rgba(170, 190, 180, 0.32);
+  --seg-bg: #141a17;
+  --seg-border: rgba(255, 255, 255, 0.09);
+  --seg-pill: #050807;
+  --seg-pill-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+  --media-border: rgba(255, 255, 255, 0.1);
+  --media-bg: #10181a;
+  --shot-ring: rgba(255, 255, 255, 0.12);
+  --shot-shadow: rgba(0, 0, 0, 0.75);
+  --glass: rgba(8, 13, 11, 0.72);
+  --glass-strong: rgba(8, 13, 11, 0.88);
+  --tag-bg: #171d1a;
+  --tag-text: #dfe4e0;
+  --btn-border: rgba(255, 255, 255, 0.2);
+  --btn-border-soft: rgba(255, 255, 255, 0.12);
+  --btn-border-hover: rgba(255, 255, 255, 0.4);
+  --live: #3ecf8e;
+  --live-ring: rgba(62, 207, 142, 0.15);
+  --ok: #4fc27d;
+  --proto: #6fb6c8;
+  --edge-tint: rgba(8, 13, 11, 0.45);
+  --panel-bg: #0b100e;
+  --panel-border: rgba(255, 255, 255, 0.08);
+  --gh-0: #161d1a;
+  --gh-1: #1c4630;
+  --gh-2: #23703f;
+  --gh-3: #34a456;
+  --gh-4: #5ee08a;
+  --gh-future: rgba(255, 255, 255, 0.04);
+  --gh-hover: rgba(255, 255, 255, 0.55);
+  --tip-bg: #151c18;
+  --accent-ring: rgba(141, 187, 166, 0.4);
+  --toast-bg: rgba(16, 22, 18, 0.92);
+  --orbit: rgba(160, 205, 205, 0.2);
+  --hail-border: rgba(191, 224, 224, 0.18);
+  --hail-border-hover: rgba(191, 224, 224, 0.4);
+
   /* card stock (avatars, starter pack) */
   --card: #e3e9e1;
 
@@ -28,6 +83,207 @@
   --pad: 32px;
   --header-h: 64px;
   --radius: 8px;
+}
+
+/* Light: "Sahel noon". Warm sand and sun-baked paper with deep teal ink and
+   terracotta accents, borrowed from the starter-pack card so both themes
+   share one palette. Set on <html> by the inline script in index.html. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --page: #e6d6b8;            /* sand */
+  --bg: #f6eedd;              /* the frame: warm paper */
+  --surface: #fdf7ea;
+  --frame-shadow: none;
+  --column-edge: 0 0 0 1px rgba(150, 110, 50, 0.18), 0 0 48px -6px rgba(96, 62, 18, 0.22);
+  --banner-vignette: inset 0 0 0 1px rgba(60, 40, 10, 0.08), inset 0 -40px 40px -36px rgba(40, 60, 30, 0.35);
+  --ph-bg: rgba(246, 238, 221, 0.9);
+  --line: #d4c19c;
+  --line-soft: #e0d0ae;
+  --text: #16302b;            /* teal-black ink */
+  --muted: #4a514a;
+  --faint: #6e6250;
+  --accent: #c0532d;          /* terracotta */
+  --wip: #a06a12;
+
+  --primary: #1f6676;         /* card teal */
+  --primary-text: #fdf7ea;
+  --primary-hover: #17505d;
+  --title: #1f5c69;
+
+  --grid-line: rgba(130, 90, 30, 0.1);
+  --header-stuck: rgba(230, 214, 184, 0.86);
+  --banner-bg: #bcdbea;
+  --avatar-bg: #fdf7ea;
+  --control: #fdf7ea;
+  --control-border: rgba(110, 80, 30, 0.2);
+  --control-border-hover: rgba(31, 102, 118, 0.55);
+  --dot: #c4a774;
+  --rule: rgba(150, 105, 40, 0.45);
+  --seg-bg: #ead9b8;
+  --seg-border: rgba(110, 80, 30, 0.14);
+  --seg-pill: #1f6676;
+  --seg-pill-shadow: 0 2px 6px -2px rgba(31, 102, 118, 0.6);
+  --seg-on: #fdf7ea;
+  --media-border: rgba(80, 55, 20, 0.18);
+  --media-bg: #cfe1e4;
+  --shot-ring: rgba(80, 55, 20, 0.14);
+  --shot-shadow: rgba(70, 45, 10, 0.4);
+  --glass: rgba(246, 238, 221, 0.88);
+  --glass-strong: rgba(246, 238, 221, 0.97);
+  --tag-bg: #dcebe4;
+  --tag-text: #1d5249;
+  --btn-border: rgba(80, 55, 20, 0.28);
+  --btn-border-soft: rgba(80, 55, 20, 0.2);
+  --btn-border-hover: rgba(31, 102, 118, 0.6);
+  --live: #2c9a5f;
+  --live-ring: rgba(44, 154, 95, 0.2);
+  --ok: #2a8a4f;
+  --proto: #1f6f84;
+  --edge-tint: rgba(230, 214, 184, 0.55);
+  --panel-bg: #fdf7ea;
+  --panel-border: rgba(110, 80, 30, 0.16);
+  --gh-0: #eadcc0;
+  --gh-1: #b2d8cf;
+  --gh-2: #66b0a2;
+  --gh-3: #2b8478;
+  --gh-4: #135a52;
+  --gh-future: rgba(110, 80, 30, 0.1);
+  --gh-hover: rgba(22, 48, 43, 0.7);
+  --tip-bg: #16302b;
+  --accent-ring: rgba(192, 83, 45, 0.45);
+  --toast-bg: rgba(22, 48, 43, 0.94);
+  --orbit: rgba(31, 102, 118, 0.4);
+  --hail-border: rgba(31, 102, 118, 0.3);
+  --hail-border-hover: rgba(31, 102, 118, 0.6);
+}
+
+/* Colour beyond the tokens: a few places where light mode adds warmth
+   rather than mirroring dark mode exactly. */
+:root[data-theme="light"] .serif-title,
+:root[data-theme="light"] .footer-quote blockquote {
+  color: var(--title);
+}
+
+:root[data-theme="light"] .ptabs button[aria-selected="true"] {
+  color: var(--seg-on);
+}
+
+/* Section header bands for About / Contact */
+:root[data-theme="light"] .panel-head {
+  background: linear-gradient(90deg, rgba(31, 102, 118, 0.1), rgba(31, 102, 118, 0) 70%);
+}
+
+:root[data-theme="light"] .panel-head h2 {
+  color: var(--title);
+  font-weight: 600;
+}
+
+:root[data-theme="light"] .about-facts dt {
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+:root[data-theme="light"] .contact-email {
+  text-decoration-color: var(--accent);
+}
+
+:root[data-theme="light"] .socials-label span,
+:root[data-theme="light"] .identity-status b {
+  color: var(--accent);
+}
+
+/* Tooltip and toast flip to dark ink for contrast on sand */
+:root[data-theme="light"] .gh-tip,
+:root[data-theme="light"] .toast {
+  color: #fdf7ea;
+  border-color: transparent;
+}
+
+/* Raised paper: soft warm shadows instead of flat fills */
+:root[data-theme="light"] .gh-card {
+  box-shadow: 0 1px 2px rgba(96, 62, 18, 0.08), 0 14px 34px -20px rgba(96, 62, 18, 0.4);
+}
+
+:root[data-theme="light"] .pcard-media {
+  box-shadow: 0 1px 2px rgba(96, 62, 18, 0.1), 0 18px 38px -22px rgba(96, 62, 18, 0.6);
+}
+
+:root[data-theme="light"] .socials a,
+:root[data-theme="light"] .copy-btn,
+:root[data-theme="light"] .theme-toggle,
+:root[data-theme="light"] .say-name,
+:root[data-theme="light"] .btn:not(.btn-primary),
+:root[data-theme="light"] .ghost-btn,
+:root[data-theme="light"] .live-btn {
+  box-shadow: 0 1px 0 rgba(96, 62, 18, 0.12);
+}
+
+:root[data-theme="light"] .socials a:hover,
+:root[data-theme="light"] .ghost-btn:hover,
+:root[data-theme="light"] .btn:not(.btn-primary):hover {
+  color: var(--primary);
+}
+
+:root[data-theme="light"] .hail {
+  color: var(--muted);
+  box-shadow: 0 8px 22px -10px rgba(22, 48, 43, 0.5);
+}
+
+:root[data-theme="light"] .hail strong {
+  color: var(--primary);
+}
+
+/* The hanging card keeps its own printed colours; warm its drop shadow */
+:root[data-theme="light"] .pack-body {
+  box-shadow:
+    inset 0 0 0 0.06em rgba(255, 255, 255, 0.7),
+    0 1.6em 2.4em -1.2em rgba(96, 62, 18, 0.5);
+}
+
+/* Theme toggle */
+.theme-toggle {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--control-border);
+  border-radius: 9px;
+  background: var(--control);
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.3s ease;
+}
+
+.theme-toggle:hover {
+  color: var(--text);
+  border-color: var(--control-border-hover);
+}
+
+.theme-toggle svg {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  transition: transform 0.45s cubic-bezier(0.3, 1.4, 0.5, 1), opacity 0.25s ease;
+}
+
+/* Shows the theme you'd switch to: moon in light, sun in dark */
+.theme-toggle .icon-sun { opacity: 1; transform: rotate(0deg) scale(1); }
+.theme-toggle .icon-moon { opacity: 0; transform: rotate(-60deg) scale(0.5); }
+:root[data-theme="light"] .theme-toggle .icon-sun { opacity: 0; transform: rotate(60deg) scale(0.5); }
+:root[data-theme="light"] .theme-toggle .icon-moon { opacity: 1; transform: rotate(0deg) scale(1); }
+
+/* Colours ease across when the theme is switched (class added briefly by js/ui.js) */
+html.theme-fade,
+html.theme-fade *,
+html.theme-fade *::before,
+html.theme-fade *::after {
+  transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease, fill 0.35s ease, stroke 0.35s ease !important;
 }
 
 /* ---- Base -------------------------------------------------------------- */
@@ -45,13 +301,32 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  background-color: var(--bg);
+  background-color: var(--page);
   color: var(--text);
   font-family: var(--font);
   font-size: 1rem;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
+  position: relative;
+}
+
+/* The content column: runs the full height of the page behind the header,
+   frame and footer, so the frame reads as part of a page rather than a
+   sheet floating on the background. Its edges line up with the frame's. */
+body::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  z-index: -1;
+  width: min(calc(100% - 2 * var(--gutter)), var(--frame));
+  transform: translateX(-50%);
+  border-inline: 1px solid var(--line-soft);
+  background: var(--bg);
+  box-shadow: var(--column-edge);
+  pointer-events: none;
 }
 
 /* Square grid, fixed to the viewport. The frame covers it, so it reads as
@@ -63,8 +338,8 @@ body::before {
   z-index: -1;
   pointer-events: none;
   background-image:
-    linear-gradient(to right, rgba(170, 210, 190, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(170, 210, 190, 0.05) 1px, transparent 1px);
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-size: 40px 40px;
   background-position: center top;
 }
@@ -76,6 +351,13 @@ img {
 
 a {
   color: inherit;
+}
+
+/* Touch: drop the grey tap flash; controls get their own press state below */
+a,
+button,
+[role="button"] {
+  -webkit-tap-highlight-color: transparent;
 }
 
 :focus-visible {
@@ -119,7 +401,9 @@ ul {
   width: 100%;
   max-width: calc(var(--frame) + 2 * var(--gutter));
   margin-inline: auto;
-  padding-inline: var(--gutter);
+  /* gutter on both sides, but keep clear of the notch in landscape (viewport-fit=cover) */
+  padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
 }
 
 /* ---- Header ------------------------------------------------------------ */
@@ -133,7 +417,7 @@ ul {
 }
 
 .site-header.is-stuck {
-  background: rgba(8, 13, 11, 0.8);
+  background: var(--header-stuck);
   border-bottom-color: var(--line);
   -webkit-backdrop-filter: blur(12px) saturate(1.2);
   backdrop-filter: blur(12px) saturate(1.2);
@@ -143,7 +427,7 @@ ul {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: 14px;
   height: var(--header-h);
 }
 
@@ -158,6 +442,7 @@ ul {
   position: relative;
   display: flex;
   gap: 4px;
+  margin-left: auto;
 }
 
 .nav-links li {
@@ -210,6 +495,7 @@ main {
   position: relative;
   border: 1px solid var(--line-soft);
   background: var(--bg);
+  box-shadow: var(--frame-shadow);
 }
 
 /* Registration marks on the frame's top corners */
@@ -233,7 +519,7 @@ main {
   height: clamp(300px, 32vw, 340px);
   overflow: hidden;
   border-bottom: 1px solid var(--line-soft);
-  background: #0f2830;
+  background: var(--banner-bg);
 }
 
 .banner canvas,
@@ -251,7 +537,7 @@ main {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  box-shadow: inset 0 0 28px 14px var(--bg);
+  box-shadow: var(--banner-vignette);
 }
 
 /* ---- Profile ----------------------------------------------------------- */
@@ -274,7 +560,7 @@ main {
   padding: 4px;
   border: 1px solid var(--line);
   border-radius: 16px;
-  background: #0d1210;
+  background: var(--avatar-bg);
 }
 
 .avatar img {
@@ -299,10 +585,18 @@ main {
   cursor: pointer;
 }
 
-.avatar.has-alt:hover .avatar-alt,
 .avatar.is-swapped .avatar-alt {
   opacity: 1;
   transform: scale(1);
+}
+
+/* Hover swap only where hover is real; on touch, :hover sticks after a tap
+   and would keep the second photo up after tapping it away. */
+@media (hover: hover) {
+  .avatar.has-alt:hover .avatar-alt {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 .avatar.has-alt:focus-visible {
@@ -340,7 +634,7 @@ main {
   padding: 0;
   border: 1px solid var(--line);
   border-radius: 50%;
-  background: #101612;
+  background: var(--control);
   color: var(--muted);
   cursor: pointer;
   transition: color 0.2s ease, border-color 0.2s ease;
@@ -397,8 +691,8 @@ main {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #3ecf8e;
-  box-shadow: 0 0 0 3px rgba(62, 207, 142, 0.15);
+  background: var(--live);
+  box-shadow: 0 0 0 3px var(--live-ring);
 }
 
 .lede {
@@ -456,9 +750,9 @@ main {
   gap: 9px;
   height: 36px;
   padding: 0 13px;
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--control-border);
   border-radius: 7px;
-  background: #121715;
+  background: var(--control);
   color: var(--muted);
   font-family: var(--mono);
   font-size: 0.875rem;
@@ -468,7 +762,7 @@ main {
 
 .socials a:hover {
   color: var(--text);
-  border-color: rgba(255, 255, 255, 0.18);
+  border-color: var(--control-border-hover);
 }
 
 .socials svg {
@@ -501,14 +795,14 @@ main {
 }
 
 .btn-primary {
-  background-color: var(--text);
-  border-color: var(--text);
-  color: var(--bg);
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-text);
 }
 
 .btn-primary:hover {
-  background-color: #ffffff;
-  border-color: #ffffff;
+  background-color: var(--primary-hover);
+  border-color: var(--primary-hover);
 }
 
 /* ---- Panels (Projects, About, Contact) --------------------------------- */
@@ -569,9 +863,9 @@ main {
   right: -3px;
   height: 5px;
   background:
-    radial-gradient(circle, #4a544f 2.5px, transparent 3px) left center / 5px 5px no-repeat,
-    radial-gradient(circle, #4a544f 2.5px, transparent 3px) right center / 5px 5px no-repeat,
-    linear-gradient(to right, rgba(170, 190, 180, 0.32) 1px, transparent 1px) 3px 2px / 5px 1px repeat-x;
+    radial-gradient(circle, var(--dot) 2.5px, transparent 3px) left center / 5px 5px no-repeat,
+    radial-gradient(circle, var(--dot) 2.5px, transparent 3px) right center / 5px 5px no-repeat,
+    linear-gradient(to right, var(--rule) 1px, transparent 1px) 3px 2px / 5px 1px repeat-x;
 }
 
 .pcard::after {
@@ -580,7 +874,7 @@ main {
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: #4a544f;
+  background: var(--dot);
 }
 
 .ptabs {
@@ -588,9 +882,9 @@ main {
   display: inline-flex;
   gap: 2px;
   padding: 4px;
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  border: 1px solid var(--seg-border);
   border-radius: 999px;
-  background: #141a17;
+  background: var(--seg-bg);
 }
 
 .ptabs button {
@@ -629,8 +923,8 @@ main {
   left: 4px;
   width: 0;
   border-radius: 999px;
-  background: #050807;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+  background: var(--seg-pill);
+  box-shadow: var(--seg-pill-shadow);
   transition: transform 0.4s cubic-bezier(0.3, 0.8, 0.2, 1), width 0.4s cubic-bezier(0.3, 0.8, 0.2, 1);
 }
 
@@ -658,7 +952,7 @@ main {
   padding: 0 10px 30px var(--pad);
   margin-bottom: 30px;
   /* dotted row rule; neighbouring cards join into one continuous line */
-  background: linear-gradient(to right, rgba(170, 190, 180, 0.32) 1px, transparent 1px) 0 100% / 5px 1px repeat-x;
+  background: linear-gradient(to right, var(--rule) 1px, transparent 1px) 0 100% / 5px 1px repeat-x;
 }
 
 .pcard:nth-child(even of :not([hidden])) {
@@ -685,9 +979,9 @@ main {
   display: block;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--media-border);
   border-radius: 16px;
-  background: #10181a;
+  background: var(--media-bg);
 }
 
 .pcard-media canvas {
@@ -707,8 +1001,8 @@ main {
   bottom: 7%;
   border-radius: 8px;
   box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.12),
-    0 18px 36px -10px rgba(0, 0, 0, 0.75);
+    0 0 0 1px var(--shot-ring),
+    0 18px 36px -10px var(--shot-shadow);
   transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
@@ -726,8 +1020,10 @@ main {
   --lift: 0px;
 }
 
-.pcard-media:hover {
-  --lift: 4px;
+@media (hover: hover) {
+  .pcard-media:hover {
+    --lift: 4px;
+  }
 }
 
 .pcard-media canvas {
@@ -746,7 +1042,7 @@ main {
   place-content: center;
   justify-items: center;
   gap: 6px;
-  background: rgba(8, 13, 11, 0.72);
+  background: var(--ph-bg);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
   text-align: center;
@@ -767,6 +1063,7 @@ main {
 
 .pcard-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   gap: 4px 16px;
@@ -802,8 +1099,8 @@ main {
   flex: 0 0 auto;
 }
 
-.pcard-status.is-live svg { color: #4fc27d; }
-.pcard-status.is-proto svg { color: #6fb6c8; }
+.pcard-status.is-live svg { color: var(--ok); }
+.pcard-status.is-proto svg { color: var(--proto); }
 .pcard-status.is-wip svg { color: var(--wip); }
 .pcard-status.is-early svg { color: var(--faint); }
 
@@ -824,8 +1121,8 @@ main {
 .pcard-tags li {
   padding: 5px 12px;
   border-radius: 9px;
-  background: #171d1a;
-  color: #dfe4e0;
+  background: var(--tag-bg);
+  color: var(--tag-text);
   font-size: 0.9375rem;
   line-height: 1.35;
 }
@@ -846,7 +1143,7 @@ main {
   gap: 10px;
   height: 40px;
   padding: 0 15px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid var(--btn-border);
   border-radius: 10px;
   background: var(--bg);
   font-size: 1rem;
@@ -868,12 +1165,12 @@ main {
 
 .ghost-btn {
   color: var(--muted);
-  border-color: rgba(255, 255, 255, 0.12);
+  border-color: var(--btn-border-soft);
 }
 
 .live-btn:hover,
 .ghost-btn:hover {
-  border-color: rgba(255, 255, 255, 0.4);
+  border-color: var(--btn-border-hover);
   color: var(--text);
 }
 
@@ -967,7 +1264,7 @@ main {
 .edge-blur i:nth-child(4) {
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
-  background: linear-gradient(to bottom, transparent 40%, rgba(8, 13, 11, 0.45));
+  background: linear-gradient(to bottom, transparent 40%, var(--edge-tint));
   -webkit-mask-image: linear-gradient(to bottom, transparent 70%, #000 100%);
   mask-image: linear-gradient(to bottom, transparent 70%, #000 100%);
 }
@@ -991,18 +1288,18 @@ main {
   right: -3px;
   height: 5px;
   background:
-    radial-gradient(circle, #4a544f 2.5px, transparent 3px) left center / 5px 5px no-repeat,
-    radial-gradient(circle, #4a544f 2.5px, transparent 3px) right center / 5px 5px no-repeat,
-    linear-gradient(to right, rgba(170, 190, 180, 0.32) 1px, transparent 1px) 3px 2px / 5px 1px repeat-x;
+    radial-gradient(circle, var(--dot) 2.5px, transparent 3px) left center / 5px 5px no-repeat,
+    radial-gradient(circle, var(--dot) 2.5px, transparent 3px) right center / 5px 5px no-repeat,
+    linear-gradient(to right, var(--rule) 1px, transparent 1px) 3px 2px / 5px 1px repeat-x;
 }
 
 .gh-card {
   --weeks: 53;
   position: relative;
   padding: 26px 28px 20px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--panel-border);
   border-radius: 22px;
-  background: #0b100e;
+  background: var(--panel-bg);
 }
 
 .gh-total {
@@ -1045,21 +1342,21 @@ main {
 .gh-cell {
   aspect-ratio: 1;
   border-radius: 3px;
-  background: var(--l, #161d1a);
+  background: var(--l, var(--gh-0));
 }
 
-.gh-cell[data-l="1"], .gh-legend i[data-l="1"] { --l: #1c4630; }
-.gh-cell[data-l="2"], .gh-legend i[data-l="2"] { --l: #23703f; }
-.gh-cell[data-l="3"], .gh-legend i[data-l="3"] { --l: #34a456; }
-.gh-cell[data-l="4"], .gh-legend i[data-l="4"] { --l: #5ee08a; }
+.gh-cell[data-l="1"], .gh-legend i[data-l="1"] { --l: var(--gh-1); }
+.gh-cell[data-l="2"], .gh-legend i[data-l="2"] { --l: var(--gh-2); }
+.gh-cell[data-l="3"], .gh-legend i[data-l="3"] { --l: var(--gh-3); }
+.gh-cell[data-l="4"], .gh-legend i[data-l="4"] { --l: var(--gh-4); }
 
 .gh-cell.is-future {
   background: transparent;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+  box-shadow: inset 0 0 0 1px var(--gh-future);
 }
 
 .gh-cell:hover {
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.55);
+  box-shadow: 0 0 0 1px var(--gh-hover);
 }
 
 /* Columns sweep in, left to right, the first time the card is seen */
@@ -1102,7 +1399,7 @@ main {
   width: 11px;
   height: 11px;
   border-radius: 3px;
-  background: var(--l, #161d1a);
+  background: var(--l, var(--gh-0));
 }
 
 .gh-tip {
@@ -1113,7 +1410,7 @@ main {
   padding: 6px 10px;
   border: 1px solid var(--line);
   border-radius: 7px;
-  background: #151c18;
+  background: var(--tip-bg);
   color: var(--text);
   font-family: var(--mono);
   font-size: 0.75rem;
@@ -1193,9 +1490,9 @@ main {
   gap: 7px;
   height: 32px;
   padding: 0 11px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--control-border);
   border-radius: 7px;
-  background: #121715;
+  background: var(--control);
   color: var(--muted);
   font: inherit;
   font-family: var(--mono);
@@ -1211,23 +1508,23 @@ main {
 
 .copy-btn:hover {
   color: var(--text);
-  border-color: rgba(255, 255, 255, 0.2);
+  border-color: var(--control-border-hover);
 }
 
 .copy-btn.is-done {
   color: var(--accent);
-  border-color: rgba(141, 187, 166, 0.4);
+  border-color: var(--accent-ring);
 }
 
 .toast {
   position: fixed;
   left: 50%;
-  bottom: 28px;
+  bottom: calc(28px + env(safe-area-inset-bottom, 0px));
   z-index: 30;
   padding: 10px 16px;
   border: 1px solid var(--line);
   border-radius: 10px;
-  background: rgba(16, 22, 18, 0.92);
+  background: var(--toast-bg);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   color: var(--text);
@@ -1899,6 +2196,24 @@ main {
   height: clamp(250px, 30vw, 350px);
   margin-top: 32px;
   overflow: hidden;
+  /* The content column fades out here, so Earth rises over open page */
+  background: linear-gradient(to bottom, transparent, var(--page) 42%);
+}
+
+/* Keep the page grid going behind Earth (lines up with body::before) */
+.horizon::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: center top;
+  background-attachment: fixed;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 20%, #000 50%);
+  mask-image: linear-gradient(to bottom, transparent 20%, #000 50%);
 }
 
 .orbit {
@@ -1910,12 +2225,13 @@ main {
 }
 
 .orbit circle {
-  stroke: rgba(160, 205, 205, 0.2);
+  stroke: var(--orbit);
   stroke-width: 1;
   stroke-dasharray: 2 7;
 }
 
 .horizon-canvas {
+  position: relative; /* paint above the grid layer (.horizon::before) */
   display: block;
   width: 100%;
   height: 100%;
@@ -1941,9 +2257,9 @@ main {
   left: 50%;
   transform: translate(-50%, -50%);
   padding: 12px 22px;
-  border: 1px solid rgba(191, 224, 224, 0.18);
+  border: 1px solid var(--hail-border);
   border-radius: 999px;
-  background: rgba(8, 13, 11, 0.72);
+  background: var(--glass);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
   font-family: var(--mono);
@@ -1960,8 +2276,8 @@ main {
 }
 
 .hail:hover {
-  background: rgba(8, 13, 11, 0.88);
-  border-color: rgba(191, 224, 224, 0.4);
+  background: var(--glass-strong);
+  border-color: var(--hail-border-hover);
 }
 
 
@@ -1997,6 +2313,62 @@ main {
   .about {
     grid-template-columns: minmax(0, 1fr);
   }
+
+  /* Two columns get cramped on small tablets; stack the project cards. */
+  .pgrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pcard,
+  .pcard:nth-child(even of :not([hidden])) {
+    padding: 0 var(--pad) 28px;
+  }
+
+  .pcard:nth-child(even of :not([hidden]))::after {
+    right: auto;
+    left: -3px;
+  }
+
+  /* One wide card: put the image beside the text instead of above it */
+  .pcard {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    grid-template-rows: auto auto auto auto 1fr;
+    column-gap: 28px;
+  }
+
+  .pcard > * {
+    grid-column: 2;
+  }
+
+  .pcard-media {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    align-self: start;
+  }
+
+  .pcard-head {
+    margin-top: 0;
+  }
+}
+
+/* Phones in landscape: little height, so shrink the tall blocks */
+@media (max-height: 520px) and (orientation: landscape) {
+  .banner {
+    height: 200px;
+  }
+
+  .horizon {
+    height: 200px;
+  }
+
+  .site-footer {
+    margin-top: 80px;
+  }
+
+  .edge-blur {
+    height: 56px;
+  }
 }
 
 @media (max-width: 760px) {
@@ -2018,10 +2390,6 @@ main {
     padding: 6px 8px;
   }
 
-  .pgrid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   .gh-card {
     padding: 20px 18px 16px;
     border-radius: 18px;
@@ -2031,18 +2399,17 @@ main {
     min-width: calc(var(--weeks) * 14px);
   }
 
-  .pcard,
-  .pcard:nth-child(even of :not([hidden])) {
-    padding: 0 var(--pad) 28px;
+  /* Phones: back to image-over-text cards */
+  .pcard {
+    display: flex;
   }
 
-  .pcard:nth-child(even of :not([hidden]))::after {
-    right: auto;
-    left: -3px;
+  .pcard-media {
+    align-self: stretch; /* undo the tablet layout's "start", which collapses it in flex */
   }
 
   .pcard-head {
-    flex-wrap: wrap;
+    margin-top: 22px;
   }
 
   .edge-blur {
@@ -2068,9 +2435,114 @@ main {
     padding: 10px 18px;
     font-size: 0.8125rem;
   }
+
+  /* Touch-sized targets (about 40-44px tall) */
+  .nav-links a {
+    padding-block: 10px;
+  }
+
+  .ptabs button {
+    height: 40px;
+  }
+
+  .socials a {
+    height: 40px;
+  }
+
+  .copy-btn {
+    height: 40px;
+    padding: 0 14px;
+  }
+
+  .live-btn,
+  .ghost-btn {
+    height: 44px;
+  }
+
+  .say-name {
+    width: 36px;
+    height: 36px;
+  }
+
+  /* Four stacked backdrop blurs are costly on phones while scrolling;
+     the two strongest layers carry the effect. */
+  .edge-blur i:nth-child(1),
+  .edge-blur i:nth-child(2) {
+    display: none;
+  }
+}
+
+/* Press feedback where there is no hover */
+@media (hover: none) {
+  .btn,
+  .live-btn,
+  .ghost-btn,
+  .socials a,
+  .copy-btn,
+  .say-name,
+  .ptabs button,
+  .hail {
+    transition-property: transform, color, border-color, background-color;
+    transition-duration: 0.15s;
+  }
+
+  .btn:active,
+  .live-btn:active,
+  .ghost-btn:active,
+  .socials a:active,
+  .copy-btn:active,
+  .say-name:active,
+  .ptabs button:active {
+    transform: scale(0.96);
+  }
+
+  .hail:active {
+    transform: translate(-50%, -50%) scale(0.96);
+  }
+
+  .ghost-btn:active,
+  .socials a:active,
+  .copy-btn:active {
+    color: var(--text);
+    border-color: var(--btn-border-hover);
+  }
 }
 
 @media (max-width: 520px) {
+  /* Full-width, thumb-friendly calls to action */
+  .hero-actions .btn {
+    flex: 1 1 0;
+    justify-content: center;
+    height: 46px;
+    white-space: nowrap;
+  }
+
+  /* Tabs span the row so all three fit on narrow phones */
+  .ptabs {
+    display: flex;
+    width: 100%;
+  }
+
+  .ptabs button {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 0 8px;
+    font-size: 0.875rem;
+  }
+
+  .pcard-actions > a {
+    flex: 1 1 0;
+    justify-content: center;
+  }
+
+  .pcard-desc {
+    font-size: 1rem;
+  }
+
+  .socials a {
+    padding: 0 12px;
+  }
+
   .identity {
     flex-direction: column;
     align-items: flex-start;
@@ -2089,6 +2561,9 @@ main {
 }
 
 @media (max-width: 420px) {
+  .nav {
+    gap: 12px;
+  }
 
   .wordmark {
     letter-spacing: 0.16em;
@@ -2099,7 +2574,32 @@ main {
   }
 
   .nav-links a {
-    padding: 6px 6px;
+    padding-inline: 6px;
     font-size: 0.8125rem;
+  }
+
+  /* The wordmark already links home; dropping "Home" keeps the bar from
+     overflowing on 320-375px phones. */
+  .nav-links li:has(> a[data-spy="top"]) {
+    display: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .nav {
+    gap: 8px;
+  }
+
+  .wordmark {
+    letter-spacing: 0.1em;
+  }
+
+  .nav-links a {
+    padding-inline: 5px;
+  }
+
+  .theme-toggle {
+    width: 34px;
+    height: 34px;
   }
 }

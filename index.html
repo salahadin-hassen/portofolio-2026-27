@@ -2,11 +2,23 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="description" content="Salahadin Hassen (Sahelion): aerospace engineering student and software developer working on simulations, backend systems, and AI-assisted automation.">
     <meta name="theme-color" content="#080D0B">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <title>Sahelion</title>
+    <!-- Theme before first paint: saved choice, else the system setting. -->
+    <script>
+      (function () {
+        var t;
+        try { t = localStorage.getItem("theme"); } catch (e) {}
+        if (t !== "light" && t !== "dark") {
+          t = window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        }
+        document.documentElement.dataset.theme = t;
+        document.querySelector('meta[name="theme-color"]').content = t === "light" ? "#E6D6B8" : "#080D0B";
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -32,6 +44,15 @@
           <li><a href="#projects" data-spy="projects">Projects</a></li>
           <li><a href="#contact" data-spy="contact">Contact</a></li>
         </ul>
+        <button type="button" class="theme-toggle" aria-label="Use light theme" title="Switch theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.55 1.55M17.15 17.15l1.55 1.55M5.3 18.7l1.55-1.55M17.15 6.85l1.55-1.55" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+          </svg>
+        </button>
       </nav>
     </header>
 
@@ -296,7 +317,7 @@
           <ul class="pgrid" id="project-list" role="tabpanel" aria-labelledby="tab-software">
             <!-- Software -->
             <li class="pcard" data-cat="software">
-              <a class="pcard-media" href="https://leadintel-caddy.onrender.com/" tabindex="-1" aria-hidden="true">
+              <a class="pcard-media" href="https://leadintel.sahelyon.com/" tabindex="-1" aria-hidden="true">
                 <canvas data-scene="dusk" data-peak="0.72" data-seed="2"></canvas>
                 <img class="pcard-shot" src="assets/projects/leadintel.jpg" width="1280" height="800" alt="" loading="lazy">
               </a>
@@ -313,7 +334,7 @@
                 <li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>n8n</li><li>Render</li>
               </ul>
               <div class="pcard-actions">
-                <a class="live-btn" href="https://leadintel-caddy.onrender.com/demo">Live <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                <a class="live-btn" href="https://leadintel.sahelyon.com/demo">Live <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
                 <a class="ghost-btn" href="https://github.com/salahadin-hassen/lead-intelligence-automation">Source</a>
               </div>
             </li>
@@ -344,26 +365,24 @@
             </li>
 
             <li class="pcard" data-cat="software">
-              <a class="pcard-media" href="https://github.com/salahadin-hassen/opportunity-hub" tabindex="-1" aria-hidden="true">
+              <a class="pcard-media" href="https://opportunities.sahelyon.com/" tabindex="-1" aria-hidden="true">
                 <canvas data-scene="day" data-peak="0.62" data-seed="9"></canvas>
-                <span class="pcard-placeholder">
-                  <span class="ph-name">Opportunity Hub</span>
-                  <span class="ph-note">Preview coming soon</span>
-                </span>
+                <img class="pcard-shot" src="assets/projects/opportunity-hub.jpg" width="1280" height="800" alt="" loading="lazy">
               </a>
               <div class="pcard-head">
                 <h3>Opportunity Hub</h3>
                 <span class="pcard-date">Since Sep, 2026</span>
               </div>
-              <p class="pcard-status is-wip">
-                <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2.6 2.4"/></svg>
-                In development
+              <p class="pcard-status is-live">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.2 8.2l1.9 1.9 3.8-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Deployed
               </p>
               <p class="pcard-desc">Backend for a platform that matches student profiles (education, test scores, skills) to opportunities, with Alembic migrations and a test suite that runs against its own PostgreSQL database.</p>
               <ul class="pcard-tags" aria-label="Stack">
                 <li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>SQLAlchemy</li><li>Alembic</li>
               </ul>
               <div class="pcard-actions">
+                <a class="live-btn" href="https://opportunities.sahelyon.com/">Live <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
                 <a class="ghost-btn" href="https://github.com/salahadin-hassen/opportunity-hub">Source</a>
               </div>
             </li>

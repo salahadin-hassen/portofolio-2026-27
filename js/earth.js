@@ -16,10 +16,29 @@
   var CELL = 4;
   var BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
   function rgb(h) { var n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
-  var PAL = [null].concat(["#0f262c", "#173f49", "#245f6d", "#3f8696", "#74b2bd", "#b4dbdc"].map(rgb));
-  var HALO = ["#0f262c", "#173f49", "#245f6d", "#3f8696"].map(rgb);
+  // Dark theme: the unlit side is transparent and the atmosphere fades out
+  // through near-black, both melting into the dark page.
+  var PAL_DARK = [null].concat(["#0f262c", "#173f49", "#245f6d", "#3f8696", "#74b2bd", "#b4dbdc"].map(rgb));
+  var HALO_DARK = ["#0f262c", "#173f49", "#245f6d", "#3f8696"].map(rgb);
+  // Light theme: a solid night side (transparent pixels would speckle white)
+  // and an atmosphere that fades out through pale teal into the light page.
+  var PAL_LIGHT = [rgb("#0b1f24")].concat(PAL_DARK.slice(1));
+  var HALO_LIGHT = ["#d2e4e4", "#a8cdd2", "#74acb6", "#3f8696"].map(rgb);
+  var PAL = PAL_DARK, HALO = HALO_DARK;
   var CITY = ["#f3c58f", "#d98a72", "#ffe9c4"].map(rgb);
   var STAR_HI = rgb("#e6f1ee"), STAR_LO = rgb("#6f8a8c");
+  // Stars read as dust on a light page, so they only show in the dark theme.
+  var lightTheme = false;
+  function setTheme(t) {
+    lightTheme = t === "light";
+    PAL = lightTheme ? PAL_LIGHT : PAL_DARK;
+    HALO = lightTheme ? HALO_LIGHT : HALO_DARK;
+  }
+  setTheme(document.documentElement.dataset.theme);
+  document.addEventListener("themechange", function (e) {
+    setTheme(e.detail.theme);
+    if (reduce && cols) render(0); // no animation loop to pick the change up
+  });
   var TRAIL = ["#2c4a52", "#5f8f98", "#a9d3d6", "#f2fbfa"].map(rgb);
 
   function hash(x, y) {
@@ -151,7 +170,7 @@
     for (var s = 0; s < stars.length; s++) {
       var st = stars[s];
       var tw = 0.5 + 0.5 * Math.sin(t * st[2] + st[1]);
-      if (tw > 0.3) put(st[0], st[3] && tw > 0.75 ? STAR_HI : STAR_LO);
+      if (tw > 0.3 && !lightTheme) put(st[0], st[3] && tw > 0.75 ? STAR_HI : STAR_LO);
     }
 
     // Occasional shooting star across the open sky.

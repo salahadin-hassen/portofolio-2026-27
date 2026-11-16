@@ -1,0 +1,17 @@
+{
+  "$schema": "https://unpkg.com/wrangler@4/config-schema.json",
+  "name": "leadintel-proxy",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": false,
+  "routes": [
+    { "pattern": "leadintel.sahelyon.com", "custom_domain": true }
+  ],
+  "triggers": {
+    // Every 10 minutes from 03:00 to 20:59 UTC (06:00-23:59 in Addis Ababa).
+    // Not 24/7: Render's free instance hours are shared by every free service
+    // in the workspace, and keeping this one awake around the clock would use
+    // almost all of them.
+    "crons": ["*/10 3-20 * * *"]
+  }
+}

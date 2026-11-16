@@ -6,6 +6,48 @@
 (function () {
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* Theme toggle -------------------------------------------------------- */
+  // The inline script in <head> sets data-theme before paint; this wires the
+  // button, saves an explicit choice, and follows the system until one is made.
+  var root = document.documentElement;
+  var toggle = document.querySelector(".theme-toggle");
+  var metaTheme = document.querySelector('meta[name="theme-color"]');
+  var sysLight = window.matchMedia("(prefers-color-scheme: light)");
+  var fadeTimer;
+
+  function applyTheme(t, animate) {
+    if (animate && !reduce) {
+      root.classList.add("theme-fade");
+      clearTimeout(fadeTimer);
+      fadeTimer = setTimeout(function () { root.classList.remove("theme-fade"); }, 400);
+    }
+    root.dataset.theme = t;
+    if (metaTheme) metaTheme.content = t === "light" ? "#E6D6B8" : "#080D0B";
+    if (toggle) toggle.setAttribute("aria-label", t === "light" ? "Use dark theme" : "Use light theme");
+    document.dispatchEvent(new CustomEvent("themechange", { detail: { theme: t } }));
+  }
+
+  function savedTheme() {
+    try { return localStorage.getItem("theme"); } catch (e) { return null; }
+  }
+
+  applyTheme(root.dataset.theme === "light" ? "light" : "dark", false);
+
+  if (toggle) {
+    toggle.addEventListener("click", function () {
+      var next = root.dataset.theme === "light" ? "dark" : "light";
+      try { localStorage.setItem("theme", next); } catch (e) {}
+      applyTheme(next, true);
+    });
+  }
+
+  var onSystem = function (e) {
+    var s = savedTheme();
+    if (s !== "light" && s !== "dark") applyTheme(e.matches ? "light" : "dark", true);
+  };
+  if (sysLight.addEventListener) sysLight.addEventListener("change", onSystem);
+  else if (sysLight.addListener) sysLight.addListener(onSystem);
+
   /* Sticky header ------------------------------------------------------- */
   var header = document.querySelector(".site-header");
   function onScroll() {
@@ -21,9 +63,10 @@
 
   function movePill(link) {
     if (!pill) return;
-    if (!link) { pill.style.opacity = "0"; return; }
+    var li = link && link.parentElement; // the <li> is the positioned box inside the list
+    // No pill for a hidden link (small screens hide "Home"), or it shows as a sliver.
+    if (!li || !li.offsetWidth) { pill.style.opacity = "0"; return; }
     pill.style.opacity = "1";
-    var li = link.parentElement; // the <li> is the positioned box inside the list
     pill.style.width = li.offsetWidth + "px";
     pill.style.transform = "translateX(" + li.offsetLeft + "px)";
   }

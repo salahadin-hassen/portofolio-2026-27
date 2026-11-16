@@ -106,7 +106,15 @@
     grid.addEventListener("pointerover", function (e) {
       if (e.target.classList.contains("gh-cell")) show(e.target);
     });
-    grid.addEventListener("pointerleave", function () { tip.classList.remove("is-on"); });
+    // Mouse: hide on leave. Touch fires pointerleave right after the tap, so
+    // there the tip stays until the next tap elsewhere or a scroll.
+    grid.addEventListener("pointerleave", function (e) {
+      if (e.pointerType === "mouse") tip.classList.remove("is-on");
+    });
+    document.addEventListener("pointerdown", function (e) {
+      if (e.pointerType !== "mouse" && !grid.contains(e.target)) tip.classList.remove("is-on");
+    }, { passive: true });
+    window.addEventListener("scroll", function () { tip.classList.remove("is-on"); }, { passive: true });
     scroller.addEventListener("scroll", function () { tip.classList.remove("is-on"); }, { passive: true });
   }
 })();

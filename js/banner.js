@@ -16,6 +16,9 @@
   var TRAIL = ramp(["#7a5a76", "#d98a72", "#f3c58f", "#fff1d8"]);
   var MOON = ramp(["#6f6f86", "#b9b3c0", "#ece6dc"]);
   var CLOUD = ramp(["#c9dde8", "#e4eef3", "#f7fbfc"]);
+  var SUN = ramp(["#ffc94d", "#ffdd85", "#fff3c9"]);
+  var SUN_HALO = rgb("#fbf1cf");
+  var SMOKE = ramp(["#a9bccb", "#d4e0e8", "#eef4f8", "#ffffff"]);
 
   var PRESETS = {
     dusk: {
@@ -45,6 +48,16 @@
       mid: ramp(["#2f4f5a", "#365866", "#3e6272", "#476c7e"]),
       near: ramp(["#12301f", "#183a26", "#1f462e", "#285237"]),
       stars: false, glow: 0.2
+    },
+    // Bright midday for the light theme's hero: the opposite of dusk.
+    noon: {
+      sky: ramp(["#3a8bcf", "#4796d4", "#56a1da", "#68addf", "#7db9e4", "#94c6ea", "#abd3ef", "#c3e0f3", "#dcedf6"]),
+      far: ramp(["#86a5c2", "#96b2cc", "#a7bfd6", "#b8cce0", "#c9d9e9"]),
+      mid: ramp(["#467e8a", "#4f8995", "#5994a0", "#64a0ab"]),
+      near: ramp(["#1d5a35", "#25693e", "#2e7848", "#3a8853"]),
+      snow: ramp(["#c6d6e3", "#e8f0f6", "#ffffff"]),
+      trail: SMOKE,
+      stars: false, glow: 0, clouds: 0.43, birds: true
     }
   };
 
@@ -67,6 +80,12 @@
     for (var k = 0; k < 4; k++) { s += a * (1 - Math.abs(2 * noise1(x, seed + k * 31) - 1)); x *= 2.1; a *= 0.5; }
     return s;
   }
+  // Clouds: blend noise rows smoothly so they read as puffs, not stripes.
+  function cloud2(u, y, seed) {
+    var by = y / 5, i = Math.floor(by), f = by - i;
+    f = f * f * (3 - 2 * f);
+    return fbm1(u + seed, 300 + i) * (1 - f) + fbm1(u + seed, 301 + i) * f;
+  }
   function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
   function pick(r, t, x, y) {
     var level = clamp01(t) * (r.length - 1);
@@ -75,7 +94,7 @@
     return r[Math.min(r.length - 1, base + (level - base > th ? 1 : 0))];
   }
 
-  // opts: preset, peak (0..1 x of the big peak), rocket, moon, seed, cell
+  // opts: preset, peak (0..1 x of the big peak), rocket, moon, sun, seed, cell
   function paint(canvas, opts) {
     var P = PRESETS[opts.preset] || PRESETS.dusk;
     var CELL = opts.cell || 3;
@@ -102,6 +121,9 @@
 
     var moonX = (opts.moonX || 0.84) * cols, moonY = 0.22 * rows, moonR = Math.max(5, rows * 0.085);
     var sunX = peakU * cols, sunY = 0.56 * rows;
+    // Midday sun sits where the dusk moon would be.
+    var discX = (opts.moonX || 0.82) * cols, discY = 0.24 * rows, discR = Math.max(5, rows * 0.075);
+    var snowR = P.snow || SNOW, trailR = P.trail || TRAIL, cloudT = P.clouds || 0.42;
 
     for (var y = 0; y < rows; y++) {
       var v = y / rows;
@@ -115,8 +137,20 @@
           if (v < 0.5 && hs > 0.993 - v * 0.004) c = hs > 0.998 ? [236, 244, 240] : [140, 166, 170];
         } else {
           // Soft pixel clouds for daytime scenes.
-          var cl = fbm1(x / cols * 7 + seed, 300 + Math.floor(y / 3)) - Math.abs(v - 0.28) * 2.2;
-          if (v < 0.5 && cl > 0.42) c = pick(CLOUD, (cl - 0.42) * 5, x, y);
+          var cl = cloud2(x / cols * 7, y, seed) - Math.abs(v - 0.26) * 2.4;
+          if (v < 0.5 && cl > cloudT) c = pick(CLOUD, (cl - cloudT) * 5, x, y);
+        }
+
+        if (opts.sun) {
+          var sdx = x - discX, sdy = y - discY;
+          var sd = Math.sqrt(sdx * sdx + sdy * sdy);
+          if (sd < discR) {
+            c = pick(SUN, 1 - sd / discR * 0.9 + (-sdx - sdy) / (discR * 6), x, y);
+          } else if (sd < discR * 2.8) {
+            // Dithered halo that thins out with distance.
+            var hv = 1 - (sd - discR) / (discR * 1.8);
+            if (hv * hv > (BAYER[(y & 3) * 4 + (x & 3)] + 0.5) / 16) c = SUN_HALO;
+          }
         }
 
         if (opts.moon) {
@@ -130,7 +164,7 @@
         if (v > far[x]) {
           var depth = (v - far[x]) / 0.28;
           c = pick(P.far, 0.15 + depth * 0.85 + (x / cols > peakU ? -0.12 : 0.05), x, y);
-          if (v < far[x] + 0.05 + 0.04 * hash(x, 9) && far[x] < 0.36) c = pick(SNOW, 1 - depth * 3 + (x / cols < peakU ? 0.2 : -0.25), x, y);
+          if (v < far[x] + 0.05 + 0.04 * hash(x, 9) && far[x] < 0.36) c = pick(snowR, 1 - depth * 3 + (x / cols < peakU ? 0.2 : -0.25), x, y);
         }
         if (v > mid[x]) c = pick(P.mid, 0.85 - (v - mid[x]) * 5, x, y);
         if (v > near[x]) c = pick(P.near, 0.7 - (v - near[x]) * 6, x, y);
@@ -163,7 +197,7 @@
             if (dd > 1) continue;
             var qx = Math.round(p[0] + ox), qy = Math.round(p[1] + oy);
             if (qy >= mid[Math.max(0, Math.min(cols - 1, qx))] * rows) continue;
-            put(qx, qy, pick(TRAIL, (1 - dd) * (0.35 + k * 0.75), qx, qy));
+            put(qx, qy, pick(trailR, (1 - dd) * (0.35 + k * 0.75), qx, qy));
           }
         }
       }
@@ -175,6 +209,20 @@
         put(padX - 3, padY - ty, [16, 30, 38]);
         if (ty % 2 === 0) put(padX - 2, padY - ty, [16, 30, 38]);
       }
+    }
+
+    // A few birds in daytime skies, in place of stars.
+    if (P.birds) {
+      var flock = [[0.6, 0.2], [0.64, 0.16], [0.67, 0.23], [0.12, 0.3], [0.155, 0.26]];
+      var wing = Math.max(2, Math.round(rows * 0.012));
+      flock.forEach(function (b) {
+        var bx = b[0] * cols, by = b[1] * rows;
+        for (var w = 1; w <= wing; w++) {
+          put(bx - w, by - Math.ceil(w / 2), [38, 58, 72]);
+          put(bx + w, by - Math.ceil(w / 2), [38, 58, 72]);
+        }
+        put(bx, by, [38, 58, 72]);
+      });
     }
 
     // Pine trees along the near ridge.
@@ -208,7 +256,24 @@
 
   var canvases = [];
   var hero = document.querySelector(".banner-canvas");
-  if (hero) canvases.push([hero, { preset: "dusk", rocket: true, moon: true, peak: 0.52 }]);
+  // The hero follows the theme: dusk with a moon in dark, daytime sky in light.
+  var heroOpts = { rocket: true, peak: 0.52 };
+  function heroTheme() {
+    var light = document.documentElement.dataset.theme === "light";
+    heroOpts.preset = light ? "noon" : "dusk";
+    heroOpts.moon = !light;
+    heroOpts.sun = light;
+  }
+  heroTheme();
+  if (hero) canvases.push([hero, heroOpts]);
+  document.addEventListener("themechange", function () {
+    var before = heroOpts.preset;
+    heroTheme();
+    if (hero && heroOpts.preset !== before) {
+      hero.width = 0; // paint() skips same-size canvases; force a redraw
+      paint(hero, heroOpts);
+    }
+  });
   document.querySelectorAll("canvas[data-scene]").forEach(function (c) { canvases.push([c, optsFrom(c)]); });
 
   function drawAll() {

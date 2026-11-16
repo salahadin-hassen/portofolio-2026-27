@@ -1,10 +1,15 @@
-// Hanging starter-pack card.
-// A point mass on an elastic lanyard (stretchy when taut, slack when not)
-// plus a lagging, wobbly card angle. While held, the card chases the pointer
-// through a spring, so it lags, overshoots and wobbles; on release it keeps
-// that momentum. The card squashes and stretches with the lanyard and skews
-// as it swings. Click/tap or Enter flips it; arrow keys swing it. The
-// figure's eyes follow the pointer. The loop sleeps when the card rests.
+// Hanging starter-pack card: a rigid card on a very elastic lanyard.
+//
+// The card is a rigid body (mass, moment of inertia, position, angle). It
+// never deforms; it turns only from real torques: the lanyard pulls at the
+// clip, gravity acts at the card's centre, and a pointer grab pulls at the
+// exact point that was grabbed, so a card held by a corner hangs and twists
+// from that corner. The lanyard is a soft elastic band: it pulls only when
+// taut (never pushes), sags when slack, is already ~30% stretched by the
+// card's weight at rest, thins as it stretches and stiffens hard near its
+// limit. Air drag settles everything. Click/tap or Enter flips the card;
+// arrow keys swing it. The figure's eyes follow the pointer. The loop sleeps
+// when the card is at rest.
 (function () {
   var rig = document.querySelector(".pack-rig");
   var pack = rig && rig.querySelector(".pack");
@@ -18,22 +23,26 @@
   var linksEl = document.querySelector(".nav-links");
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  var G = 2400;      // gravity, px/s^2
-  var K = 340;       // lanyard stiffness when taut (low = stretchy)
-  var C = 0.55;      // air drag
-  var CR = 5;        // damping along the lanyard (low = bouncy)
-  var KD = 230;      // pointer spring while held
-  var CD = 13;       // pointer spring damping
-  var KA = 140;      // card angle spring toward the lanyard direction
-  var CA = 4.5;      // card angle damping (low = wobbly)
-  var SLOT_EM = 1.05; // slot centre, in em from the card's top edge
+  var G = 2600;        // gravity, px/s^2
+  var SAG = 0.3;       // share of the hang distance that is stretch at rest (higher = stretchier)
+  var ZETA = 0.09;     // lanyard damping ratio (low = bouncy)
+  var LIMIT = 2.4;     // past this many rest lengths the band stiffens hard
+  var AIR = 0.8;       // linear air drag, 1/s
+  var AIR2 = 0.0006;   // quadratic air drag, 1/px
+  var AIR_ANG = 1.6;   // angular air drag, 1/s
+  var KD = 900;        // pointer grab spring, 1/s^2
+  var CD = 2 * 0.85 * Math.sqrt(KD); // pointer grab damping
+  var SLOT_EM = 1.05;  // slot centre, in em from the card's top edge
 
-  var L = 200, W = 0, slotY = 0, mode = "";
-  var px = 0, py = 0, vx = 0, vy = 0, ang = 0, av = 0;
+  // Layout-derived
+  var W = 0, H = 0, I = 1, slotY = 0, by = 0, mode = "";
+  var Da = 200, L0 = 140, K = 40, CR = 1;   // rest hang distance, band rest length, stiffness, damping
+  // Rigid-body state: centre of mass, velocity, angle, angular velocity
+  var cx = 0, cy = 0, vx = 0, vy = 0, th = 0, w = 0;
   var dragging = false, running = false, last = 0, still = 0;
-  var grabX = 0, grabY = 0, downX = 0, downY = 0, downT = 0, moved = 0;
-  var tx = 0, ty = 0, ax = 0;   // drag target and last horizontal acceleration
-  var ropeW = [11, 9, 1.2];     // lanyard stroke widths at rest (edge, strap, stitch)
+  var gbx = 0, gby = 0, tx = 0, ty = 0;     // grab point (card frame) and pointer target
+  var downX = 0, downY = 0, downT = 0, moved = 0;
+  var ropeW = [11, 9, 1.2];                 // lanyard stroke widths at rest (edge, strap, stitch)
 
   function layout() {
     var vw = document.documentElement.clientWidth;
@@ -43,11 +52,12 @@
     var links = linksEl.getBoundingClientRect();
     var gutter = vw - frame.right;
 
-    var ax, ay, fs;
+    var ax, ay, fs, slotRest;
     if (gutter >= 236) {
       // Wide: hang in the right margin, clear of the centred frame.
       mode = "wide"; fs = Math.min(15, (gutter - 40) / 15);
-    } else if (vw >= 760) {
+    } else if (vw >= 760 && window.innerHeight >= 560) {
+      // (short landscape phones fall through to the compact card)
       // Medium: hang over the banner, between the wordmark and the nav links.
       mode = "mid"; fs = 12;
     } else {
@@ -56,100 +66,110 @@
     }
     pack.style.fontSize = fs + "px";
     W = pack.offsetWidth;
+    H = pack.offsetHeight;
+    I = (W * W + H * H) / 12;          // uniform plate, unit mass
     slotY = SLOT_EM * fs;
+    by = 0.4 * slotY - H / 2;          // lanyard attachment (inside the clip), card frame
 
     if (mode === "wide") {
       ax = frame.right + gutter / 2;
       ay = 0;
-      L = banner.top + sy + 30;
+      slotRest = banner.top + sy + 30;
     } else if (mode === "mid") {
       ax = Math.max(frame.left + W / 2 + 24, links.left - 40);
       ay = 0;
-      L = banner.top + sy + 14 + slotY;
+      slotRest = banner.top + sy + 14 + slotY;
     } else {
       ax = frame.right - W / 2 - 14;
       ay = mainEl.getBoundingClientRect().top + sy; // header bottom, even when the header is stuck
-      L = banner.top + sy - ay + 12 + slotY;
+      slotRest = banner.top + sy - ay + 12 + slotY;
     }
+    // Same resting position as before; a shorter band is a stiffer band.
+    Da = Math.max(24, slotRest - 0.6 * slotY);
+    L0 = Da * (1 - SAG);
+    K = G / (Da * SAG);
+    CR = 2 * ZETA * Math.sqrt(K);
+
     rig.style.left = ax + "px";
     rig.style.top = ay + "px";
     rig.dataset.mode = mode;
-    if (hint) hint.style.top = L + pack.offsetHeight - slotY + 14 + "px";
+    if (hint) hint.style.top = Da - by + H / 2 + 14 + "px";
   }
 
-  function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
+  // World offset of a card-frame point (bx, by) at the current angle
+  function rot(bx, b) {
+    var c = Math.cos(th), s = Math.sin(th);
+    return [bx * c - b * s, bx * s + b * c];
+  }
 
   function render() {
-    var d = Math.hypot(px, py);
-    var stretch = Math.max(0, (d - L) / L);
-    // Squash and stretch along the card's length, keeping its area.
-    var sy = 1 + stretch * 0.35;
-    var radial = d > 1 ? (vx * px + vy * py) / d : 0;
-    sy = clamp(sy + clamp(radial / 9000, -0.08, 0.08), 0.86, 1.22);
-    var sx = 1 / Math.sqrt(sy);
-    var skew = clamp(-av * 2.2, -9, 9);
     pack.style.transform =
-      "translate(" + (px - W / 2).toFixed(1) + "px," + (py - slotY).toFixed(1) + "px) rotate(" + ang.toFixed(4) +
-      "rad) skewX(" + skew.toFixed(2) + "deg) scale(" + sx.toFixed(3) + "," + sy.toFixed(3) + ")";
-    pack.style.transformOrigin = "50% " + slotY + "px";
+      "translate(" + (cx - W / 2).toFixed(2) + "px," + (cy - H / 2).toFixed(2) + "px) rotate(" + th.toFixed(4) + "rad)";
 
-    var cx = px / 2, cy = py / 2;
-    if (d < L) cy += Math.sqrt(L * L - d * d) * 0.5; // slack lanyard sags
-    var path = "M0 0Q" + cx.toFixed(1) + " " + cy.toFixed(1) + " " + px.toFixed(1) + " " + (py - slotY * 0.6).toFixed(1);
-    var thin = 1 / (1 + stretch * 1.6); // the strap thins as it stretches
+    var r = rot(0, by), ex = cx + r[0], ey = cy + r[1];
+    var d = Math.hypot(ex, ey);
+    var qx = ex / 2, qy = ey / 2;
+    if (d < L0) qy += Math.sqrt(L0 * L0 - d * d) * 0.55; // slack band sags
+    var path = "M0 0Q" + qx.toFixed(1) + " " + qy.toFixed(1) + " " + ex.toFixed(1) + " " + ey.toFixed(1);
+    // Volume-conserving: a band stretched to n times its length is 1/sqrt(n) as wide,
+    // and its stitching spreads out with it.
+    var ratio = Math.max(1, d / L0);
+    var thin = Math.max(0.4, 1 / Math.sqrt(ratio));
     for (var i = 0; i < ropeEls.length; i++) {
       ropeEls[i].setAttribute("d", path);
       ropeEls[i].style.strokeWidth = (ropeW[i] * (i === 2 ? 1 : thin)).toFixed(2);
     }
-  }
-
-  function targetAngle() {
-    if (py <= 1) return 0;
-    var t = -Math.atan2(px, py);
-    return Math.max(-1.2, Math.min(1.2, t));
+    if (ropeEls[2]) ropeEls[2].style.strokeDasharray = (4 * ratio).toFixed(1) + " " + (4 * ratio).toFixed(1);
   }
 
   function step(dt) {
-    var fx = -C * vx, fy = G - C * vy;
-    var d = Math.hypot(px, py) || 1e-6;
-    if (d > L) {
-      var nx = px / d, ny = py / d;
-      var rv = vx * nx + vy * ny;
-      var f = K * (d - L) + CR * rv;
-      fx -= f * nx; fy -= f * ny;
+    var c = Math.cos(th), s = Math.sin(th);
+    var fx = 0, fy = G, tq = 0;
+
+    // Air drag: linear plus quadratic, so fast throws lose speed quickly.
+    var sp = Math.hypot(vx, vy), drag = AIR + AIR2 * sp;
+    fx -= drag * vx; fy -= drag * vy;
+
+    // Lanyard: tension only, applied at the clip.
+    var rx = -by * s, ry = by * c;
+    var ex = cx + rx, ey = cy + ry;
+    var d = Math.hypot(ex, ey) || 1e-6;
+    if (d > L0) {
+      var nx = ex / d, ny = ey / d;
+      var rv = (vx - w * ry) * nx + (vy + w * rx) * ny;   // stretch rate at the clip
+      var T = K * (d - L0) + CR * rv;
+      var lim = L0 * LIMIT;
+      if (d > lim) T += K * 10 * (d - lim);              // near its limit the band goes stiff
+      if (T > 0) {
+        fx -= T * nx; fy -= T * ny;
+        tq += rx * (-T * ny) - ry * (-T * nx);
+      }
     }
+
+    // Pointer grab: a stiff spring pulling the exact point that was grabbed.
     if (dragging) {
-      // Chase the pointer through a spring; gravity is mostly cancelled.
-      fx += KD * (tx - px) - CD * vx;
-      fy += KD * (ty - py) - CD * vy - G * 0.85;
+      var gx = gbx * c - gby * s, gy = gbx * s + gby * c;
+      var Fx = KD * (tx - (cx + gx)) - CD * (vx - w * gy);
+      var Fy = KD * (ty - (cy + gy)) - CD * (vy + w * gx);
+      fx += Fx; fy += Fy;
+      tq += gx * Fy - gy * Fx;
     }
+
     vx += fx * dt; vy += fy * dt;
-    px += vx * dt; py += vy * dt;
-    ax = fx;
-
-    // Soft limit: past ~2x the lanyard length it gets very stiff.
-    var max = L * 2 + 90, d2 = Math.hypot(px, py);
-    if (d2 > max) {
-      px *= max / d2; py *= max / d2;
-      var out = (vx * px + vy * py) / max;
-      if (out > 0) { vx -= out * px / max * 1.6; vy -= out * py / max * 1.6; }
-    }
-
-    // The card's angle lags the lanyard and is kicked by sideways acceleration.
-    var aa = KA * (targetAngle() - ang) - CA * av - ax * 0.0011;
-    av += aa * dt;
-    ang += av * dt;
+    w += (tq / I - AIR_ANG * w - 0.04 * w * Math.abs(w)) * dt;
+    cx += vx * dt; cy += vy * dt; th += w * dt;
   }
 
   function tick(now) {
     var dt = Math.min(0.033, (now - last) / 1000 || 0.016);
     last = now;
-    var n = Math.ceil(dt / (1 / 240));
+    var n = Math.ceil(dt / (1 / 480));
     for (var i = 0; i < n; i++) step(dt / n);
     render();
-    var energy = Math.abs(vx) + Math.abs(vy) + Math.abs(av) * 60 + Math.abs(targetAngle() - ang) * 60 +
-      Math.abs(Math.hypot(px, py) - L - G / K) * 0.5;
-    still = !dragging && energy < 2 ? still + 1 : 0;
+    var r = rot(0, by);
+    var energy = Math.abs(vx) + Math.abs(vy) + Math.abs(w) * 80 +
+      Math.abs(cx + r[0]) * 0.5 + Math.abs(cy + r[1] - Da) * 0.5 + Math.abs(Math.sin(th)) * 80;
+    still = !dragging && energy < 2.5 ? still + 1 : 0;
     if (still > 45) { running = false; return; }
     requestAnimationFrame(tick);
   }
@@ -162,14 +182,21 @@
   }
 
   function rest() {
-    px = 0; py = L + G / K; vx = vy = 0; ang = av = 0;
+    th = 0; w = 0; vx = vy = 0;
+    cx = 0; cy = Da - by;
     render();
+  }
+
+  // An impulse (jx, jy) at card-frame-relative world offset (ox, oy)
+  function impulse(jx, jy, ox, oy) {
+    vx += jx; vy += jy;
+    w += (ox * jy - oy * jx) / I;
   }
 
   function flip() {
     var on = pack.classList.toggle("is-flipped");
     pack.setAttribute("aria-pressed", on ? "true" : "false");
-    av += on ? 2.5 : -2.5;
+    w += on ? 1.4 : -1.4;
     dismissHint();
     wake();
   }
@@ -187,9 +214,10 @@
     if (e.button !== 0) return;
     downX = e.clientX; downY = e.clientY; downT = performance.now(); moved = 0;
     if (reduce.matches) return;
-    var p = local(e);
-    grabX = p[0] - px; grabY = p[1] - py;
-    tx = px; ty = py;
+    var p = local(e), dx = p[0] - cx, dy = p[1] - cy;
+    var c = Math.cos(th), s = Math.sin(th);
+    gbx = dx * c + dy * s; gby = -dx * s + dy * c;   // grabbed point, in the card's frame
+    tx = p[0]; ty = p[1];
     dragging = true;
     pack.setPointerCapture(e.pointerId);
     pack.classList.add("is-grabbed");
@@ -198,21 +226,20 @@
 
   pack.addEventListener("pointermove", function (e) {
     if (!dragging) {
-      // A quick pass of the mouse nudges the card.
-      if (e.pointerType === "mouse" && !reduce.matches && e.movementX) {
-        vx += Math.max(-30, Math.min(30, e.movementX * 2.5));
+      // A quick pass of the mouse flicks the card where it was touched.
+      if (e.pointerType === "mouse" && !reduce.matches && (e.movementX || e.movementY)) {
+        var p = local(e);
+        impulse(
+          Math.max(-30, Math.min(30, e.movementX * 1.6)),
+          Math.max(-30, Math.min(30, e.movementY * 1.6)),
+          p[0] - cx, p[1] - cy);
         wake();
       }
       return;
     }
     moved = Math.max(moved, Math.hypot(e.clientX - downX, e.clientY - downY));
-    var p = local(e);
-    tx = p[0] - grabX; ty = p[1] - grabY;
-    var d = Math.hypot(tx, ty);
-    if (d > L) { // gentle resistance past the lanyard's length
-      var d2 = L + (d - L) * 0.82;
-      tx *= d2 / d; ty *= d2 / d;
-    }
+    var q = local(e);
+    tx = q[0]; ty = q[1];
   });
 
   function release(e) {
@@ -221,8 +248,9 @@
     if (dragging) {
       dragging = false;
       pack.classList.remove("is-grabbed");
-      var sp = Math.hypot(vx, vy), cap = 3200;
+      var sp = Math.hypot(vx, vy), cap = 3600;
       if (sp > cap) { vx *= cap / sp; vy *= cap / sp; }
+      w = Math.max(-16, Math.min(16, w));
       if (moved >= 6) dismissHint();
       wake();
     }
@@ -239,8 +267,9 @@
     var key = e.key;
     if (key === "Enter" || key === " ") { e.preventDefault(); flip(); return; }
     if (reduce.matches) return;
-    if (key === "ArrowLeft") vx -= 700;
-    else if (key === "ArrowRight") vx += 700;
+    // Push the card's lower half, so it both swings and twists a little.
+    if (key === "ArrowLeft") impulse(-650, 0, 0, H * 0.25);
+    else if (key === "ArrowRight") impulse(650, 0, 0, H * 0.25);
     else if (key === "ArrowDown") vy += 900;
     else return;
     e.preventDefault();
@@ -279,8 +308,7 @@
       void pack.offsetWidth; // restart the wave
       pack.classList.add("is-noticing");
       var toward = a.left + a.width / 2 < pack.getBoundingClientRect().left ? -1 : 1;
-      vx += 160 * toward;
-      av += 0.9 * -toward;
+      impulse(160 * toward, 0, 0, -H * 0.2);
       wake();
       clearTimeout(noticeTimer);
       noticeTimer = setTimeout(function () { pack.classList.remove("is-noticing"); }, 1350);
@@ -289,8 +317,14 @@
     avatarEl.addEventListener("focusin", notice);
   }
 
-  var resizeTimer;
+  // Mobile browsers fire resize whenever the URL bar shows or hides while
+  // scrolling; only a width change moves the anchor, so ignore the rest
+  // (otherwise the card re-settles and jiggles on every scroll direction change).
+  var resizeTimer, lastVW = document.documentElement.clientWidth;
   window.addEventListener("resize", function () {
+    var vw = document.documentElement.clientWidth;
+    if (vw === lastVW) return;
+    lastVW = vw;
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(function () {
       layout();
@@ -303,10 +337,12 @@
     if (reduce.matches) {
       rest();
     } else {
-      // Drop in from above the viewport with a little sideways offset.
-      var r = rig.getBoundingClientRect();
-      px = 70; py = -(r.top + window.scrollY) - pack.offsetHeight - 60;
-      vx = 0; vy = 0; ang = -0.3; av = 0;
+      // Let go from just under the anchor with the band slack: the card
+      // falls, the band catches it, and it bounces and swings to rest.
+      // (Starting above the anchor would have the band yank it over.)
+      th = -0.1; w = 0; vx = 0; vy = 0;
+      var r0 = rot(0, by);
+      cx = 28 - r0[0]; cy = L0 * 0.15 - r0[1];
       render();
       wake();
     }
