@@ -6,8 +6,8 @@
 //              fills the stage; each scroll gesture slides the current one out
 //              to the left and the next one in from the right. After the last
 //              one, the page scrolls on normally.
-//   is-swipe   phones: a snapping swipe carousel, no scroll locking
-//   (neither)  no JS, reduced motion, or a screen too short: the regular grid
+//   (neither)  phones, reduced motion, or a screen too short: stacked cards.
+//              On phones long descriptions are clamped with a "More" toggle.
 (function () {
   var section = document.getElementById("projects");
   var pin = section && section.querySelector(".hs-pin");
@@ -42,7 +42,6 @@
 
   function setMode(m) {
     section.classList.toggle("is-pinned", m === "pinned");
-    section.classList.toggle("is-swipe", m === "swipe");
     mode = m;
   }
 
@@ -61,7 +60,7 @@
     clearCards();
     inPin = false;
 
-    if (vw < 760) { setMode("swipe"); onSwipe(); updateBlur(); return; }
+    if (vw < 760) { setMode(""); updateMore(); updateBlur(); return; }
     if (reduceMq.matches) { setMode(""); updateBlur(); return; }
 
     setMode("pinned");
@@ -99,11 +98,29 @@
     if (nowIn !== inPin) { inPin = nowIn; updateBlur(); }
   }
 
-  function onSwipe() {
-    if (mode !== "swipe") return;
-    var max = track.scrollWidth - track.clientWidth;
-    var p = max > 0 ? track.scrollLeft / max : 0;
-    setProgress(p, Math.round(p * (n - 1)));
+  // Phones: add a "More" toggle under descriptions the 3-line clamp cuts off.
+  cards.forEach(function (c) {
+    var desc = c.querySelector(".pcard-desc");
+    if (!desc) return;
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "pcard-more";
+    btn.setAttribute("aria-expanded", "false");
+    btn.textContent = "More \u2193";
+    btn.addEventListener("click", function () {
+      var open = c.classList.toggle("is-open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.textContent = open ? "Less \u2191" : "More \u2193";
+    });
+    desc.insertAdjacentElement("afterend", btn);
+  });
+
+  function updateMore() {
+    cards.forEach(function (c) {
+      var desc = c.querySelector(".pcard-desc");
+      if (!desc || c.classList.contains("is-open")) return;
+      c.classList.toggle("has-more", desc.scrollHeight > desc.clientHeight + 2);
+    });
   }
 
   var ticking = false;
@@ -112,7 +129,6 @@
     ticking = true;
     requestAnimationFrame(function () { ticking = false; onScroll(); });
   }, { passive: true });
-  track.addEventListener("scroll", onSwipe, { passive: true });
 
   /* Snapping ------------------------------------------------------------
      While the stage is pinned, each gesture (wheel or trackpad, a swipe on

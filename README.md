@@ -26,7 +26,6 @@ That runs `scripts/build.sh`, which copies only the public files into `dist/`, a
 
 | Path | Purpose |
 | --- | --- |
-| `js/pack.js` | Hanging starter-pack card: lanyard physics, drag, flip, keyboard |
 | `js/banner.js` | Pixel-art scenes for the hero banner and project-card backdrops |
 | `js/earth.js` | Footer horizon: rotating pixel Earth, stars, satellite, cursor-driven sun |
 | `js/projects.js` | Project category tabs and the bottom-of-viewport blur |

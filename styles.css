@@ -1,7 +1,7 @@
 /* ==========================================================================
    Sahelyon portfolio
    Sections: tokens, base, layout, header, frame, banner, profile, panels,
-   projects, about, contact, starter pack, footer, motion, responsive
+   projects, about, contact, footer, motion, responsive
    ========================================================================== */
 
 /* ---- Tokens ------------------------------------------------------------ */
@@ -14,6 +14,8 @@
   --muted: #a3aca6;
   --faint: #7a847e;
   --accent: #8dbba6;
+  --label: #8dbba6;           /* small uppercase labels */
+  --teal: #8dbba6;            /* secondary accent: underlines, focus, progress */
   --wip: #c9ad74;
 
   /* Theme tokens (dark is the default; light overrides below) */
@@ -71,12 +73,11 @@
   --hail-border: rgba(191, 224, 224, 0.18);
   --hail-border-hover: rgba(191, 224, 224, 0.4);
 
-  /* card stock (avatars, starter pack) */
+  /* card stock (avatars) */
   --card: #e3e9e1;
 
   --font: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
-  --display: "Bungee", "Geist", sans-serif;
 
   --frame: 960px;
   --gutter: 24px;
@@ -86,7 +87,7 @@
 }
 
 /* Light: "Sahel noon". Warm sand and sun-baked paper with deep teal ink and
-   terracotta accents, borrowed from the starter-pack card so both themes
+   terracotta accents, borrowed from the original card design so both themes
    share one palette. Set on <html> by the inline script in index.html. */
 :root[data-theme="light"] {
   color-scheme: light;
@@ -103,6 +104,8 @@
   --muted: #4a514a;
   --faint: #6e6250;
   --accent: #c0532d;          /* terracotta */
+  --label: #2e6b63;           /* small uppercase labels: deep sea-green, 5.4:1 on paper */
+  --teal: #1f6676;            /* secondary accent: underlines, focus, progress (5.7:1) */
   --wip: #a06a12;
 
   --primary: #1f6676;         /* card teal */
@@ -150,7 +153,7 @@
   --gh-future: rgba(110, 80, 30, 0.1);
   --gh-hover: rgba(22, 48, 43, 0.7);
   --tip-bg: #16302b;
-  --accent-ring: rgba(192, 83, 45, 0.45);
+  --accent-ring: rgba(31, 102, 118, 0.4);
   --toast-bg: rgba(22, 48, 43, 0.94);
   --orbit: rgba(31, 102, 118, 0.4);
   --hail-border: rgba(31, 102, 118, 0.3);
@@ -165,7 +168,7 @@
 }
 
 :root[data-theme="light"] .about-facts dt {
-  color: var(--accent);
+  color: var(--label);
   font-family: var(--mono);
   font-size: 0.75rem;
   letter-spacing: 0.04em;
@@ -173,10 +176,14 @@
 }
 
 :root[data-theme="light"] .contact-email {
-  text-decoration-color: var(--accent);
+  text-decoration-color: var(--teal);
 }
 
-:root[data-theme="light"] .socials-label span,
+:root[data-theme="light"] .socials-label span {
+  color: var(--teal);
+}
+
+/* The one warm accent left: where the eye should land */
 :root[data-theme="light"] .identity-status b {
   color: var(--accent);
 }
@@ -219,13 +226,6 @@
 
 :root[data-theme="light"] .hail strong {
   color: var(--primary);
-}
-
-/* The hanging card keeps its own printed colours; warm its drop shadow */
-:root[data-theme="light"] .pack-body {
-  box-shadow:
-    inset 0 0 0 0.06em rgba(255, 255, 255, 0.7),
-    0 1.6em 2.4em -1.2em rgba(96, 62, 18, 0.5);
 }
 
 /* Theme toggle */
@@ -346,7 +346,7 @@ button,
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--teal);
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -584,7 +584,7 @@ main {
 }
 
 .avatar.has-alt:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--teal);
   outline-offset: 3px;
 }
 
@@ -678,7 +678,7 @@ main {
   top: 0.8em;
   width: 9px;
   height: 1px;
-  background: var(--accent);
+  background: var(--teal);
 }
 
 .socials-label {
@@ -1113,7 +1113,7 @@ main {
 }
 
 .contact-email:hover {
-  text-decoration-color: var(--accent);
+  text-decoration-color: var(--teal);
 }
 
 /* ---- Bottom-of-viewport progressive blur ------------------------------- */
@@ -1416,7 +1416,7 @@ main {
 }
 
 .copy-btn.is-done {
-  color: var(--accent);
+  color: var(--teal);
   border-color: var(--accent-ring);
 }
 
@@ -1451,548 +1451,6 @@ main {
   font-weight: 500;
   letter-spacing: -0.01em;
   overflow-wrap: anywhere;
-}
-
-/* ---- Starter pack (hanging card) --------------------------------------- */
-/* The rig is a zero-size anchor point; js/pack.js places it and moves the
-   card and lanyard relative to it. All card dimensions are in em, so one
-   font-size scales the whole pack. */
-.pack-rig {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 5;
-  width: 0;
-  height: 0;
-  visibility: hidden;
-}
-
-.pack-rig.is-ready {
-  visibility: visible;
-}
-
-.pack-rope {
-  position: absolute;
-  left: 0;
-  top: 0;
-  overflow: visible;
-  pointer-events: none;
-}
-
-.pack-rope path {
-  fill: none;
-}
-
-.rope-edge {
-  stroke: #10313a;
-  stroke-width: 11;
-}
-
-.rope-strap {
-  stroke: #2b6c7a;
-  stroke-width: 9;
-}
-
-.rope-stitch {
-  stroke: rgba(230, 245, 245, 0.75);
-  stroke-width: 1.2;
-  stroke-dasharray: 4 4;
-}
-
-.pack {
-  --stock: #efece4;
-  --ink: #1b2422;
-  --red: #d4483b;
-  --teal: #1f6676;
-  --amber: #f2bd4b;
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 15em;
-  height: 21.6em;
-  font-size: 13px;
-  line-height: 1.2;
-  color: var(--ink);
-  perspective: 60em;
-  cursor: grab;
-  touch-action: none;
-  user-select: none;
-  -webkit-user-select: none;
-  -webkit-tap-highlight-color: transparent;
-  will-change: transform;
-}
-
-.pack.is-grabbed {
-  cursor: grabbing;
-}
-
-.pack:focus-visible {
-  outline: none;
-}
-
-.pack:focus-visible .pack-body {
-  outline: 2px solid var(--accent);
-  outline-offset: 4px;
-}
-
-/* Metal clip that joins lanyard and slot; it stays put while the card flips. */
-.pack-clip {
-  position: absolute;
-  left: 50%;
-  top: -0.9em;
-  z-index: 2;
-  width: 1.15em;
-  height: 1.9em;
-  margin-left: -0.575em;
-  border-radius: 0.35em 0.35em 0.5em 0.5em;
-  background: linear-gradient(90deg, #8b958f, #dfe5e1 45%, #9aa49e);
-  box-shadow: 0 0.1em 0.2em rgba(0, 0, 0, 0.35);
-}
-
-.pack-clip::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: 0.25em;
-  width: 0.35em;
-  height: 0.35em;
-  margin-left: -0.175em;
-  border-radius: 50%;
-  background: #4c5550;
-}
-
-.pack-inner {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  transform-style: preserve-3d;
-  transition: transform 0.75s cubic-bezier(0.3, 1.35, 0.5, 1);
-}
-
-.pack.is-flipped .pack-inner {
-  transform: rotateY(180deg);
-}
-
-.pack-face {
-  position: absolute;
-  inset: 0;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-
-.pack-back {
-  transform: rotateY(180deg);
-}
-
-.pack-tab {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: 5em;
-  height: 2.4em;
-  margin-left: -2.5em;
-  border-radius: 0.8em 0.8em 0 0;
-  background: var(--stock);
-}
-
-.pack-slot {
-  position: absolute;
-  top: 0.78em;
-  left: 50%;
-  width: 2.6em;
-  height: 0.55em;
-  margin-left: -1.3em;
-  border-radius: 1em;
-  background: #0b1411;
-  box-shadow: inset 0 0.08em 0.12em rgba(0, 0, 0, 0.6);
-}
-
-.pack-body {
-  position: absolute;
-  inset: 2.1em 0 0;
-  overflow: hidden;
-  border-radius: 1em;
-  background-color: var(--stock);
-  background-image: radial-gradient(rgba(27, 36, 34, 0.07) 0.07em, transparent 0.09em);
-  background-size: 0.55em 0.55em;
-  box-shadow:
-    inset 0 0 0 0.06em rgba(255, 255, 255, 0.7),
-    0 1.6em 2.4em -1.2em rgba(0, 0, 0, 0.7);
-}
-
-.pack-band {
-  position: absolute;
-  inset: 0;
-  background: var(--amber);
-  clip-path: polygon(0 0, 66% 0, 30% 27%, 0 34%);
-}
-
-.pack-title {
-  position: absolute;
-  top: 0.75em;
-  left: 0.85em;
-  display: grid;
-  justify-items: start;
-}
-
-.pack-name {
-  font-family: var(--display);
-  font-size: 1.62em;
-  line-height: 1;
-  color: var(--teal);
-  text-shadow:
-    0.05em 0.05em 0 #fff, -0.05em 0.05em 0 #fff, 0.05em -0.05em 0 #fff, -0.05em -0.05em 0 #fff,
-    0.09em 0.11em 0 var(--ink);
-}
-
-.pack-sub {
-  margin-top: 0.3em;
-  font-family: var(--display);
-  font-size: 0.82em;
-  color: var(--red);
-  transform: rotate(-4deg);
-  text-shadow: 0.06em 0.06em 0 #fff;
-}
-
-.pack-sticker {
-  position: absolute;
-  top: 0.8em;
-  right: 0.7em;
-  padding: 0.4em 0.55em;
-  border-radius: 0.35em;
-  background: var(--red);
-  color: #fff;
-  font-family: var(--display);
-  font-size: 0.52em;
-  line-height: 1.15;
-  text-align: center;
-  transform: rotate(6deg);
-  box-shadow: 0 0.2em 0 rgba(0, 0, 0, 0.25);
-}
-
-.pack-badge {
-  position: absolute;
-  top: 3.35em;
-  right: 1em;
-  display: grid;
-  place-items: center;
-  width: 2.1em;
-  height: 2.1em;
-  border: 0.13em solid var(--ink);
-  border-radius: 50%;
-  background: #fff;
-  font-family: var(--display);
-  font-size: 0.68em;
-}
-
-.pack-grid {
-  position: absolute;
-  top: 5.6em;
-  left: 0.8em;
-  right: 0.8em;
-  display: grid;
-  grid-template-columns: 5.6em minmax(0, 1fr);
-  gap: 0.6em;
-}
-
-.pack-col {
-  display: grid;
-  align-content: start;
-  gap: 0.35em;
-}
-
-.pack-label {
-  font-family: var(--display);
-  font-size: 0.6em;
-  color: var(--red);
-}
-
-.star {
-  color: var(--amber);
-  -webkit-text-stroke: 0.04em var(--ink);
-}
-
-/* Clear plastic bubble */
-.blister {
-  position: relative;
-  border-radius: 0.9em;
-  background: linear-gradient(140deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.25) 45%, rgba(255, 255, 255, 0.55));
-  box-shadow:
-    inset 0 0 0 0.07em rgba(255, 255, 255, 0.95),
-    inset 0 -0.35em 0.7em rgba(27, 36, 34, 0.1),
-    0 0.2em 0.45em rgba(27, 36, 34, 0.18);
-}
-
-.blister::after {
-  content: "";
-  position: absolute;
-  top: 0.35em;
-  left: 0.45em;
-  width: 35%;
-  height: 0.5em;
-  border-radius: 1em;
-  background: rgba(255, 255, 255, 0.7);
-  transform: rotate(-12deg);
-  pointer-events: none;
-}
-
-.blister-figure {
-  height: 10.6em;
-  overflow: hidden;
-  padding: 0.35em;
-  isolation: isolate;
-}
-
-/* Hand-drawn figure: idles (breathes, blinks, waves), eyes follow the cursor,
-   arms go up with an open "wee" mouth while the card is held. */
-.me {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border-radius: 0.6em;
-  pointer-events: none;
-}
-
-.me-body {
-  animation: me-bob 2.6s ease-in-out infinite;
-}
-
-.me-eyes {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: me-blink 4.8s infinite;
-}
-
-.me-pupils {
-  transform: translate(calc(var(--ex, 0) * 1.5px), calc(var(--ey, 0) * 0.9px));
-  transition: transform 0.15s ease-out;
-}
-
-.me-arm {
-  transform-box: view-box;
-  transition: transform 0.35s cubic-bezier(0.3, 1.5, 0.5, 1);
-}
-
-.me-arm-l { transform-origin: 18.75px 99px; }
-.me-arm-r {
-  transform-origin: 81.25px 99px;
-  animation: me-wave 4.2s ease-in-out 1.6s infinite;
-}
-
-.me-brows {
-  transition: transform 0.2s ease;
-}
-
-.me-smile,
-.me-wee {
-  transition: opacity 0.12s ease;
-}
-
-.me-wee {
-  opacity: 0;
-}
-
-.pack.is-grabbed .me-arm-l { transform: rotate(150deg); }
-.pack.is-grabbed .me-arm-r { animation: none; transform: rotate(-150deg); }
-.pack.is-grabbed .me-brows { transform: translateY(-1.6px); }
-.pack.is-grabbed .me-smile { opacity: 0; }
-.pack.is-grabbed .me-wee { opacity: 1; }
-
-/* The card's figure waves hello when the intro photo is hovered */
-.pack.is-noticing .me-arm-r {
-  animation: me-hi 1.3s ease-in-out both;
-}
-
-.pack.is-noticing .me-brows {
-  transform: translateY(-1.2px);
-}
-
-@keyframes me-hi {
-  0%, 100% { transform: rotate(0deg); }
-  18% { transform: rotate(-152deg); }
-  34% { transform: rotate(-124deg); }
-  50% { transform: rotate(-152deg); }
-  66% { transform: rotate(-124deg); }
-  82% { transform: rotate(-150deg); }
-}
-
-@keyframes me-bob {
-  50% { transform: translateY(-1.3px); }
-}
-
-@keyframes me-blink {
-  0%, 92%, 97%, 100% { transform: scaleY(1); }
-  94.5% { transform: scaleY(0.1); }
-}
-
-@keyframes me-wave {
-  0%, 48%, 100% { transform: rotate(0deg); }
-  56% { transform: rotate(-152deg); }
-  62% { transform: rotate(-126deg); }
-  68% { transform: rotate(-152deg); }
-  74% { transform: rotate(-126deg); }
-  80% { transform: rotate(-152deg); }
-  90% { transform: rotate(0deg); }
-}
-
-.blister-tokens {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.4em;
-  padding: 0.5em;
-}
-
-.token {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  box-shadow:
-    inset 0 -0.2em 0 rgba(0, 0, 0, 0.18),
-    inset 0 0.15em 0 rgba(255, 255, 255, 0.35),
-    0 0.12em 0.2em rgba(0, 0, 0, 0.2);
-}
-
-.token svg {
-  width: 52%;
-  height: 52%;
-}
-
-.token-teal { background: var(--teal); }
-.token-amber { background: #d9962b; }
-.token-red { background: var(--red); }
-.token-blue { background: #3d5fb8; }
-
-.blister-row {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.35em;
-  padding: 0.4em;
-}
-
-.chip {
-  display: grid;
-  place-items: center;
-  height: 1.9em;
-  border-radius: 0.45em;
-  background: var(--ink);
-  color: #e8efe9;
-  font-family: var(--mono);
-  font-size: 0.7em;
-  font-weight: 500;
-}
-
-.pack-foot {
-  position: absolute;
-  left: 0.8em;
-  right: 0.8em;
-  bottom: 0.75em;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 0.6em;
-}
-
-.pack-stamp {
-  padding: 0.35em 0.45em;
-  border: 0.12em solid var(--red);
-  border-radius: 0.2em;
-  color: var(--red);
-  font-family: var(--display);
-  font-size: 0.42em;
-  line-height: 1.25;
-  transform: rotate(-3deg);
-}
-
-.pack-barcode {
-  display: grid;
-  gap: 0.15em;
-  padding: 0.35em 0.45em 0.25em;
-  background: #fff;
-  border: 0.06em solid rgba(27, 36, 34, 0.3);
-  font-family: var(--mono);
-  font-size: 0.42em;
-  text-align: center;
-}
-
-.bars {
-  display: block;
-  width: 9em;
-  height: 2.6em;
-  background: repeating-linear-gradient(90deg,
-    var(--ink) 0 0.12em, transparent 0.12em 0.3em,
-    var(--ink) 0.3em 0.55em, transparent 0.55em 0.65em,
-    var(--ink) 0.65em 0.72em, transparent 0.72em 1em);
-}
-
-/* Back of the pack */
-.pack-back .pack-body {
-  padding: 1.1em 1em;
-}
-
-.back-title {
-  font-family: var(--display);
-  font-size: 1.15em;
-  color: var(--teal);
-}
-
-.back-list {
-  display: grid;
-  gap: 0.45em;
-  margin-top: 0.8em;
-  padding-top: 0.8em;
-  border-top: 0.08em dashed rgba(27, 36, 34, 0.35);
-  font-family: var(--mono);
-  font-size: 0.68em;
-  line-height: 1.35;
-}
-
-.back-list b {
-  display: inline-block;
-  min-width: 2.4em;
-  color: var(--red);
-  font-weight: 500;
-}
-
-.back-note {
-  margin-top: 1em;
-  color: #56625b;
-  font-size: 0.66em;
-  line-height: 1.4;
-}
-
-.back-made {
-  font-family: var(--display);
-  font-size: 0.5em;
-  color: var(--teal);
-}
-
-.pack-hint {
-  position: absolute;
-  left: 0;
-  width: 14em;
-  margin: 0 0 0 -7em;
-  color: var(--faint);
-  font-family: var(--mono);
-  font-size: 0.75rem;
-  text-align: center;
-  pointer-events: none;
-  transition: opacity 0.4s ease;
-  animation: hint-in 0.6s ease 2.4s both;
-}
-
-.pack-hint.is-hidden {
-  animation: none;
-  opacity: 0;
-}
-
-.pack-rig:not([data-mode="wide"]) .pack-hint {
-  display: none;
-}
-
-@keyframes hint-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
 }
 
 /* ---- Footer: quote, status, sign-off, pixel Earth ---------------------- */
@@ -2187,16 +1645,8 @@ main {
     scroll-behavior: auto;
   }
 
-  .gh-card .gh-cell,
-  .me-body,
-  .me-eyes,
-  .me-arm-r,
-  .pack-hint {
+  .gh-card .gh-cell {
     animation: none !important;
-  }
-
-  .pack {
-    cursor: pointer;
   }
 
   *,
@@ -2207,13 +1657,11 @@ main {
 }
 
 /* ---- Selected work: one project at a time ---------------------------- */
-/* js/projects.js puts the section in one of two modes:
-   .is-pinned (desktop/tablet): the section pins under the header and each
-   project takes the whole stage; scrolling slides the current one out to
-   the left and the next one in from the right, then the page moves on.
-   .is-swipe (phones): a snapping swipe carousel, one card per swipe.
-   Without either (no JS, reduced motion, or a screen too short) the cards
-   stay in the regular grid. */
+/* Desktop/tablet: js/projects.js adds .is-pinned. The section pins under
+   the header and each project takes the whole stage; each scroll gesture
+   slides the current one out to the left and the next one in from the
+   right, then the page moves on. Phones, reduced motion, or a screen too
+   short keep the regular stacked cards (compact on phones). */
 .hs-meta {
   display: none;
   align-items: center;
@@ -2223,13 +1671,11 @@ main {
   font-size: 0.8125rem;
 }
 
-.projects-panel.is-pinned .hs-meta,
-.projects-panel.is-swipe .hs-meta {
+.projects-panel.is-pinned .hs-meta {
   display: flex;
 }
 
-.hs-count,
-.hs-hint {
+.hs-count {
   flex: 0 0 auto;
   white-space: nowrap;
 }
@@ -2252,17 +1698,16 @@ main {
 .hs-bar i {
   position: absolute;
   inset: 0;
-  background: var(--accent);
+  background: var(--teal);
   transform: scaleX(var(--hs-p, 0));
   transform-origin: left center;
 }
 
-.hs-hint,
 .hs-skip {
   margin-left: auto;
 }
 
-/* Skip link while pinned; the swipe hint on phones */
+/* Skip link, shown while pinned */
 .hs-skip {
   display: none;
   flex: 0 0 auto;
@@ -2282,13 +1727,9 @@ main {
   display: inline;
 }
 
-.projects-panel.is-pinned .hs-hint {
-  display: none;
-}
-
 .pcard-cat {
   flex: 1 0 100%;
-  color: var(--accent);
+  color: var(--label);
   font-family: var(--mono);
   font-size: 0.75rem;
   letter-spacing: 0.04em;
@@ -2352,49 +1793,9 @@ main {
   display: none;
 }
 
-/* Phones: swipe carousel */
-.projects-panel.is-swipe .hs-track {
-  display: flex;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-}
-
-.projects-panel.is-swipe .hs-track::-webkit-scrollbar {
+/* "More" toggle for clamped descriptions (phones only; see below) */
+.pcard-more {
   display: none;
-}
-
-.projects-panel.is-swipe .pcard {
-  display: flex;
-  flex-direction: column;
-  flex: 0 0 auto;
-  width: 86%;
-  margin-bottom: 0;
-  padding: 0 0 28px var(--pad);
-  scroll-snap-align: start;
-}
-
-.projects-panel.is-swipe .pcard:last-child {
-  width: calc(86% + var(--pad));
-  padding-right: var(--pad);
-}
-
-.projects-panel.is-swipe .pcard::after {
-  display: none;
-}
-
-.projects-panel.is-swipe .pcard > * {
-  grid-column: auto;
-}
-
-.projects-panel.is-swipe .pcard-media {
-  grid-row: auto;
-  align-self: stretch;
-}
-
-.projects-panel.is-swipe .pcard-head {
-  margin-top: 18px;
 }
 
 /* ---- Responsive -------------------------------------------------------- */
@@ -2472,7 +1873,7 @@ main {
   }
 
   .banner {
-    height: 190px;
+    height: 160px;
   }
 
   .nav-links a {
@@ -2486,6 +1887,55 @@ main {
 
   .gh-graph {
     min-width: calc(var(--weeks) * 14px);
+  }
+
+  /* Phones: compact stacked cards, so every project shows while
+     scrolling: a shorter image, a 3-line description that expands, and
+     no tag chips */
+  .pcard-media {
+    aspect-ratio: 16 / 8;
+  }
+
+  .pcard-tags {
+    display: none;
+  }
+
+  .pcard-desc {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+  }
+
+  .pcard.is-open .pcard-desc {
+    display: block;
+  }
+
+  .pcard.has-more .pcard-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    align-self: flex-start;
+    margin: 4px 0 0;
+    padding: 8px 0;
+    border: 0;
+    background: none;
+    color: var(--label);
+    font: inherit;
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    cursor: pointer;
+  }
+
+  .pcard-actions {
+    margin-top: 0;
+    padding-top: 14px;
+  }
+
+  .pcard,
+  .pcard:nth-child(even) {
+    padding-bottom: 24px;
+    margin-bottom: 24px;
   }
 
   /* Phones: back to image-over-text cards */
@@ -2506,7 +1956,7 @@ main {
   }
 
   .site-footer {
-    margin-top: 104px;
+    margin-top: 56px;
   }
 
   .horizon {
@@ -2612,15 +2062,53 @@ main {
     padding: 0 12px;
   }
 
+  /* Photo beside the name; role and status full width underneath.
+     Saves a screen-height's worth of scrolling before the buttons. */
   .identity {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 18px;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 0 14px;
+  }
+
+  .identity-text {
+    display: contents;
+  }
+
+  .identity h1 {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 1.875rem;
+  }
+
+  .identity-role,
+  .identity-status {
+    grid-column: 1 / -1;
+  }
+
+  .identity-role {
+    margin-top: 14px;
   }
 
   .avatar {
-    width: 88px;
-    height: 88px;
+    width: 64px;
+    height: 64px;
+    padding: 3px;
+  }
+
+  /* Bigger tap targets for small text links */
+  .footer-links a {
+    display: inline-block;
+    padding: 12px 8px;
+  }
+
+  .footer-links {
+    gap: 0 6px;
+  }
+
+  .status-link {
+    padding-block: 10px;
+    margin-block: -10px;
   }
 
   .identity-role {
