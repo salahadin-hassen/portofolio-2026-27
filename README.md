@@ -1,4 +1,4 @@
-# Sahelion portfolio
+# Sahelyon portfolio
 
 Personal site for Salahadin Hassen: aerospace engineering student and software developer.
 
@@ -32,18 +32,14 @@ That runs `scripts/build.sh`, which copies only the public files into `dist/`, a
 | `js/projects.js` | Project category tabs and the bottom-of-viewport blur |
 | `js/activity.js` | GitHub contribution graph |
 | `js/ui.js` | Sticky header, nav scrollspy, copy-email, project image parallax |
-| `js/pronounce.js` | Name pronunciation button |
 | `assets/projects/` | Project screenshots |
 
 ## Refresh the GitHub graph
 
-The graph reads a snapshot, so visitors never call GitHub directly. To update it:
+The graph reads a snapshot, so visitors never call GitHub directly. `npx wrangler deploy` refreshes it automatically (via `scripts/build.sh`). To update it by hand:
 
 ```sh
 node scripts/fetch-contributions.mjs            # current year
 node scripts/fetch-contributions.mjs <user> 2025
 ```
 
-## Name pronunciation
-
-The speaker button plays `assets/name-pronunciation.mp3` if it exists, and falls back to the browser's speech synthesis otherwise.

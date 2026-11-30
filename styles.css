@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Sahelion portfolio
+   Sahelyon portfolio
    Sections: tokens, base, layout, header, frame, banner, profile, panels,
    projects, about, contact, starter pack, footer, motion, responsive
    ========================================================================== */
@@ -164,20 +164,6 @@
   color: var(--title);
 }
 
-:root[data-theme="light"] .ptabs button[aria-selected="true"] {
-  color: var(--seg-on);
-}
-
-/* Section header bands for About / Contact */
-:root[data-theme="light"] .panel-head {
-  background: linear-gradient(90deg, rgba(31, 102, 118, 0.1), rgba(31, 102, 118, 0) 70%);
-}
-
-:root[data-theme="light"] .panel-head h2 {
-  color: var(--title);
-  font-weight: 600;
-}
-
 :root[data-theme="light"] .about-facts dt {
   color: var(--accent);
   font-family: var(--mono);
@@ -214,7 +200,6 @@
 :root[data-theme="light"] .socials a,
 :root[data-theme="light"] .copy-btn,
 :root[data-theme="light"] .theme-toggle,
-:root[data-theme="light"] .say-name,
 :root[data-theme="light"] .btn:not(.btn-primary),
 :root[data-theme="light"] .ghost-btn,
 :root[data-theme="light"] .live-btn {
@@ -466,8 +451,7 @@ ul {
   transition: transform 0.4s cubic-bezier(0.3, 0.8, 0.2, 1), width 0.4s cubic-bezier(0.3, 0.8, 0.2, 1), opacity 0.2s ease;
 }
 
-.nav-pill.no-anim,
-.ptabs-pill.no-anim {
+.nav-pill.no-anim {
   transition: none;
 }
 
@@ -516,7 +500,7 @@ main {
 /* ---- Banner ------------------------------------------------------------ */
 .banner {
   position: relative;
-  height: clamp(300px, 32vw, 340px);
+  height: clamp(210px, 23vw, 240px);
   overflow: hidden;
   border-bottom: 1px solid var(--line-soft);
   background: var(--banner-bg);
@@ -619,57 +603,12 @@ main {
   letter-spacing: -0.02em;
 }
 
-.badge {
-  width: 0.78em;
-  height: 0.78em;
-  flex: 0 0 auto;
-}
-
-/* Name pronunciation button */
-.say-name {
-  display: inline-grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: var(--control);
-  color: var(--muted);
-  cursor: pointer;
-  transition: color 0.2s ease, border-color 0.2s ease;
-}
-
-.say-name:hover,
-.say-name.is-playing {
-  color: var(--text);
-  border-color: var(--faint);
-}
-
-.say-name svg {
-  width: 17px;
-  height: 17px;
-}
-
-.say-name.is-playing .wave {
-  animation: wave-pulse 0.9s ease-in-out infinite;
-}
-
-.say-name.is-playing .wave-2 {
-  animation-delay: 0.15s;
-}
-
-@keyframes wave-pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.25; }
-}
-
 .identity-role {
   margin-top: 6px;
-  color: var(--faint);
-  font-family: var(--mono);
-  font-size: 0.9375rem;
-  line-height: 1.45;
+  color: var(--text);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.4;
 }
 
 .identity-status {
@@ -685,6 +624,21 @@ main {
 .identity-status b {
   color: var(--text);
   font-weight: 400;
+}
+
+/* The status line links to Contact */
+.status-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.status-link:hover b,
+.status-link:focus-visible b {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .live-dot {
@@ -811,29 +765,39 @@ main {
   scroll-margin-top: 80px;
 }
 
-.panel-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 4px 16px;
-  padding: 20px var(--pad);
-  border-bottom: 1px solid var(--line-soft);
-}
-
-.panel-head h2 {
-  font-size: 1.0625rem;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-}
-
 .panel-note {
   color: var(--faint);
   font-size: 0.8125rem;
 }
 
 .panel-body {
+  position: relative;
   padding: 28px var(--pad) 32px;
+}
+
+/* Every section opens the same way: serif title, then the dotted rule. */
+.serif-title + .panel-body::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: -3px;
+  right: -3px;
+  height: 5px;
+  background:
+    radial-gradient(circle, var(--dot) 2.5px, transparent 3px) left center / 5px 5px no-repeat,
+    radial-gradient(circle, var(--dot) 2.5px, transparent 3px) right center / 5px 5px no-repeat,
+    linear-gradient(to right, var(--rule) 1px, transparent 1px) 3px 2px / 5px 1px repeat-x;
+}
+
+/* Smaller heading inside a section (GitHub activity under About) */
+.sub-title {
+  margin-bottom: 14px;
+  color: var(--faint);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 /* ---- Projects ---------------------------------------------------------- */
@@ -877,69 +841,6 @@ main {
   background: var(--dot);
 }
 
-.ptabs {
-  position: relative;
-  display: inline-flex;
-  gap: 2px;
-  padding: 4px;
-  border: 1px solid var(--seg-border);
-  border-radius: 999px;
-  background: var(--seg-bg);
-}
-
-.ptabs button {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 34px;
-  padding: 0 14px;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--muted);
-  font: inherit;
-  font-size: 0.9375rem;
-  cursor: pointer;
-  transition: color 0.2s ease, background-color 0.2s ease;
-}
-
-.ptabs button:hover {
-  color: var(--text);
-}
-
-.ptabs button {
-  position: relative;
-  z-index: 1;
-}
-
-.ptabs button[aria-selected="true"] {
-  color: var(--text);
-}
-
-.ptabs-pill {
-  position: absolute;
-  top: 4px;
-  bottom: 4px;
-  left: 4px;
-  width: 0;
-  border-radius: 999px;
-  background: var(--seg-pill);
-  box-shadow: var(--seg-pill-shadow);
-  transition: transform 0.4s cubic-bezier(0.3, 0.8, 0.2, 1), width 0.4s cubic-bezier(0.3, 0.8, 0.2, 1);
-}
-
-/* Cards shown by a tab change arrive in sequence */
-.pcard.is-entering {
-  animation: card-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}
-
-@keyframes card-in {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-}
-
 .pgrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -955,12 +856,8 @@ main {
   background: linear-gradient(to right, var(--rule) 1px, transparent 1px) 0 100% / 5px 1px repeat-x;
 }
 
-.pcard:nth-child(even of :not([hidden])) {
+.pcard:nth-child(even) {
   padding: 0 var(--pad) 30px 10px;
-}
-
-.pcard[hidden] {
-  display: none;
 }
 
 /* nodes where the row rule meets the frame */
@@ -969,7 +866,7 @@ main {
   left: -3px;
 }
 
-.pcard:nth-child(even of :not([hidden]))::after {
+.pcard:nth-child(even)::after {
   left: auto;
   right: -3px;
 }
@@ -1270,10 +1167,6 @@ main {
 }
 
 /* ---- GitHub activity --------------------------------------------------- */
-.activity-panel {
-  border-top: 1px solid var(--line-soft);
-}
-
 .activity-body {
   position: relative;
   padding: 28px var(--pad) 34px;
@@ -1475,6 +1368,17 @@ main {
 .contact p {
   max-width: 52ch;
   color: var(--muted);
+}
+
+.contact .contact-lead {
+  color: var(--text);
+  font-size: 1.0625rem;
+}
+
+.contact .status-card {
+  margin-top: 8px;
+  padding-top: 18px;
+  border-top: 1px dashed var(--line);
 }
 
 .contact-row {
@@ -2129,12 +2033,8 @@ main {
 
 .footer-status {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
   justify-content: center;
-  gap: 16px 48px;
-  margin-top: 40px;
-  text-align: left;
+  margin-top: 32px;
 }
 
 .status-card {
@@ -2287,13 +2187,11 @@ main {
     scroll-behavior: auto;
   }
 
-  .pcard.is-entering,
   .gh-card .gh-cell,
   .me-body,
   .me-eyes,
   .me-arm-r,
-  .pack-hint,
-  .say-name .wave {
+  .pack-hint {
     animation: none !important;
   }
 
@@ -2308,6 +2206,197 @@ main {
   }
 }
 
+/* ---- Selected work: one project at a time ---------------------------- */
+/* js/projects.js puts the section in one of two modes:
+   .is-pinned (desktop/tablet): the section pins under the header and each
+   project takes the whole stage; scrolling slides the current one out to
+   the left and the next one in from the right, then the page moves on.
+   .is-swipe (phones): a snapping swipe carousel, one card per swipe.
+   Without either (no JS, reduced motion, or a screen too short) the cards
+   stay in the regular grid. */
+.hs-meta {
+  display: none;
+  align-items: center;
+  gap: 14px;
+  color: var(--faint);
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+}
+
+.projects-panel.is-pinned .hs-meta,
+.projects-panel.is-swipe .hs-meta {
+  display: flex;
+}
+
+.hs-count,
+.hs-hint {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.hs-count b {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.hs-bar {
+  position: relative;
+  flex: 0 1 200px;
+  min-width: 48px;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--line);
+}
+
+.hs-bar i {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform: scaleX(var(--hs-p, 0));
+  transform-origin: left center;
+}
+
+.hs-hint,
+.hs-skip {
+  margin-left: auto;
+}
+
+/* Skip link while pinned; the swipe hint on phones */
+.hs-skip {
+  display: none;
+  flex: 0 0 auto;
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.hs-skip:hover,
+.hs-skip:focus-visible {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.projects-panel.is-pinned .hs-skip {
+  display: inline;
+}
+
+.projects-panel.is-pinned .hs-hint {
+  display: none;
+}
+
+.pcard-cat {
+  flex: 1 0 100%;
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Pinned: a slightly tighter heading so the stage fits shorter laptops */
+.projects-panel.is-pinned .serif-title {
+  padding-top: 22px;
+  padding-bottom: 20px;
+}
+
+.projects-panel.is-pinned .ptabs-row {
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+/* Pinned stage: every card occupies the same cell; the script moves them */
+.projects-panel.is-pinned .hs-pin {
+  position: sticky;
+  top: var(--header-h);
+  overflow: hidden;
+}
+
+.projects-panel.is-pinned .hs-track {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.projects-panel.is-pinned .pcard {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  grid-template-rows: auto auto auto auto 1fr;
+  column-gap: 32px;
+  margin-bottom: 0;
+  padding: 4px var(--pad) 30px;
+  will-change: transform, opacity;
+}
+
+.projects-panel.is-pinned .pcard.is-away {
+  pointer-events: none;
+}
+
+.projects-panel.is-pinned .pcard > * {
+  grid-column: 2;
+}
+
+.projects-panel.is-pinned .pcard-media {
+  grid-column: 1;
+  grid-row: 1 / -1;
+  align-self: start;
+  will-change: transform;
+}
+
+.projects-panel.is-pinned .pcard-head {
+  margin-top: 0;
+}
+
+.projects-panel.is-pinned .pcard::after {
+  display: none;
+}
+
+/* Phones: swipe carousel */
+.projects-panel.is-swipe .hs-track {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.projects-panel.is-swipe .hs-track::-webkit-scrollbar {
+  display: none;
+}
+
+.projects-panel.is-swipe .pcard {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 auto;
+  width: 86%;
+  margin-bottom: 0;
+  padding: 0 0 28px var(--pad);
+  scroll-snap-align: start;
+}
+
+.projects-panel.is-swipe .pcard:last-child {
+  width: calc(86% + var(--pad));
+  padding-right: var(--pad);
+}
+
+.projects-panel.is-swipe .pcard::after {
+  display: none;
+}
+
+.projects-panel.is-swipe .pcard > * {
+  grid-column: auto;
+}
+
+.projects-panel.is-swipe .pcard-media {
+  grid-row: auto;
+  align-self: stretch;
+}
+
+.projects-panel.is-swipe .pcard-head {
+  margin-top: 18px;
+}
+
 /* ---- Responsive -------------------------------------------------------- */
 @media (max-width: 860px) {
   .about {
@@ -2320,11 +2409,11 @@ main {
   }
 
   .pcard,
-  .pcard:nth-child(even of :not([hidden])) {
+  .pcard:nth-child(even) {
     padding: 0 var(--pad) 28px;
   }
 
-  .pcard:nth-child(even of :not([hidden]))::after {
+  .pcard:nth-child(even)::after {
     right: auto;
     left: -3px;
   }
@@ -2355,7 +2444,7 @@ main {
 /* Phones in landscape: little height, so shrink the tall blocks */
 @media (max-height: 520px) and (orientation: landscape) {
   .banner {
-    height: 200px;
+    height: 160px;
   }
 
   .horizon {
@@ -2383,7 +2472,7 @@ main {
   }
 
   .banner {
-    height: 260px;
+    height: 190px;
   }
 
   .nav-links a {
@@ -2441,8 +2530,10 @@ main {
     padding-block: 10px;
   }
 
-  .ptabs button {
-    height: 40px;
+  /* Keep the highlight visually slim inside the taller tap target */
+  .nav-links .nav-pill {
+    top: 6px;
+    bottom: 6px;
   }
 
   .socials a {
@@ -2457,11 +2548,6 @@ main {
   .live-btn,
   .ghost-btn {
     height: 44px;
-  }
-
-  .say-name {
-    width: 36px;
-    height: 36px;
   }
 
   /* Four stacked backdrop blurs are costly on phones while scrolling;
@@ -2479,8 +2565,6 @@ main {
   .ghost-btn,
   .socials a,
   .copy-btn,
-  .say-name,
-  .ptabs button,
   .hail {
     transition-property: transform, color, border-color, background-color;
     transition-duration: 0.15s;
@@ -2490,9 +2574,7 @@ main {
   .live-btn:active,
   .ghost-btn:active,
   .socials a:active,
-  .copy-btn:active,
-  .say-name:active,
-  .ptabs button:active {
+  .copy-btn:active {
     transform: scale(0.96);
   }
 
@@ -2515,19 +2597,6 @@ main {
     justify-content: center;
     height: 46px;
     white-space: nowrap;
-  }
-
-  /* Tabs span the row so all three fit on narrow phones */
-  .ptabs {
-    display: flex;
-    width: 100%;
-  }
-
-  .ptabs button {
-    flex: 1 1 auto;
-    justify-content: center;
-    padding: 0 8px;
-    font-size: 0.875rem;
   }
 
   .pcard-actions > a {
@@ -2554,7 +2623,10 @@ main {
     height: 88px;
   }
 
-  .identity-role,
+  .identity-role {
+    font-size: 0.9375rem;
+  }
+
   .identity-status {
     font-size: 0.875rem;
   }

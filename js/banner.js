@@ -279,7 +279,7 @@
   function drawAll() {
     canvases.forEach(function (pair) { if (pair[0].offsetParent !== null) paint(pair[0], pair[1]); });
   }
-  window.SahelionScenes = { redraw: drawAll };
+  window.SahelyonScenes = { redraw: drawAll };
 
   drawAll();
   if ("ResizeObserver" in window) {

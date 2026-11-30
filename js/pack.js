@@ -67,6 +67,17 @@
     pack.style.fontSize = fs + "px";
     W = pack.offsetWidth;
     H = pack.offsetHeight;
+    if (mode !== "wide") {
+      // Over the banner the card must hang entirely inside it. It is sized
+      // in em, so shrink the font until its height fits.
+      var maxH = banner.height - 30;
+      if (H > maxH) {
+        fs = fs * maxH / H;
+        pack.style.fontSize = fs + "px";
+        W = pack.offsetWidth;
+        H = pack.offsetHeight;
+      }
+    }
     I = (W * W + H * H) / 12;          // uniform plate, unit mass
     slotY = SLOT_EM * fs;
     by = 0.4 * slotY - H / 2;          // lanyard attachment (inside the clip), card frame
@@ -74,7 +85,8 @@
     if (mode === "wide") {
       ax = frame.right + gutter / 2;
       ay = 0;
-      slotRest = banner.top + sy + 30;
+      // Rest with the card's bottom edge no lower than the banner's.
+      slotRest = Math.max(slotY + 40, Math.min(banner.top + sy + 30, banner.bottom + sy - 16 - H + slotY));
     } else if (mode === "mid") {
       ax = Math.max(frame.left + W / 2 + 24, links.left - 40);
       ay = 0;
