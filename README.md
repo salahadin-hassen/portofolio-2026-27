@@ -1,5 +1,7 @@
 # Sahelyon portfolio
 
+**Live:** [sahelyon.com](https://sahelyon.com)
+
 Personal site for Salahadin Hassen: aerospace engineering student and software developer.
 
 A static site with no build step and no dependencies: `index.html`, `styles.css`, and a few small scripts in `js/`.
